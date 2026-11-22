@@ -8,6 +8,10 @@ import { HPIcon, PetImage } from "@/components/ds/Icons";
 import { EmailCapture } from "@/components/ds/EmailCapture";
 import { getImage } from "@/lib/images";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+
+// Only real hubs exist. Unknown first segments 404 instead of rendering a thin page.
+export const dynamicParams = false;
 
 const EXTRA = ["guides", "cats", "dogs"];
 
@@ -21,6 +25,65 @@ export function generateStaticParams() {
   return [...TERRITORIES.map((t) => t.href.replace("/", "")), ...EXTRA].map((territory) => ({ territory }));
 }
 
+// One short, hub-specific intro each, plus the guide to start with. Hubs were a bare card grid
+// with the same sentence on every one, so Google had nothing on them worth indexing.
+const HUB_INTRO: Record<string, { intro: string; start?: { title: string; href: string } }> = {
+  "flea-and-worming": {
+    intro:
+      "Fleas breed all year in the upper North Island and in any heated home, and fleas also pass on tapeworm. These guides compare the flea, worm and combo products sold here, explain which worms each one actually covers, and show how to clear an infestation from the pet and the house.",
+    start: { title: "Best flea treatments for cats", href: "/flea-and-worming/best-cat-flea-treatment-nz" },
+  },
+  "joint-and-mobility": {
+    intro:
+      "Stiff mornings, slow stairs and a dog that won't jump in the car any more are often the first signs of arthritis. Start with what actually helps (weight, exercise and vet pain relief), then decide whether a joint supplement is worth adding and when to start one.",
+    start: { title: "Arthritis in dogs: treatment & management", href: "/joint-and-mobility/arthritis-in-dogs-treatment-nz" },
+  },
+  "gut-health": {
+    intro:
+      "Upset tummies are one of the most common reasons Kiwi owners ring the vet. Learn when diarrhoea can be managed at home and when it can't, then see whether a probiotic is worth buying for your dog or cat, and which NZ products are made for pets.",
+    start: { title: "Dog diarrhoea: causes & what to give", href: "/gut-health/dog-diarrhoea-causes-and-treatment-nz" },
+  },
+  "skin-and-coat": {
+    intro:
+      "Itching, red ears and hot spots usually come back to allergies, parasites or infection. These guides help you tell them apart, show what you can safely do at home, and compare the medicated shampoos and ear cleaners sold in NZ.",
+    start: { title: "Dog allergies: treatment & relief", href: "/skin-and-coat/dog-allergies-treatment-relief-nz" },
+  },
+  dental: {
+    intro:
+      "Most dogs and cats have some dental disease by middle age, and it rarely shows until it hurts. Start with a realistic home routine (brushing, chews, treats), then see which dental chews and cat treats sold in NZ are worth the money.",
+    start: { title: "Dog & cat dental care guide", href: "/dental/dog-and-cat-dental-care-nz" },
+  },
+  calming: {
+    intro:
+      "Guy Fawkes, New Year fireworks, thunderstorms, vet trips and moving house are the big stress points for NZ pets. Learn to read the signs, plan ahead for the dates you know are coming, and see what calming products can and can't do for dogs and cats.",
+    start: { title: "Calming products for anxious dogs", href: "/calming/calming-products-for-anxious-dogs-nz" },
+  },
+  supplements: {
+    intro:
+      "Most healthy pets on a complete food don't need supplements. These guides cover the few that have decent evidence (such as fish-oil omega-3 for joints and skin), what older dogs may benefit from, and how to avoid paying for things your pet's food already supplies.",
+    start: { title: "Best dog supplements in NZ", href: "/supplements/best-dog-supplements-nz" },
+  },
+  food: {
+    intro:
+      "The best food is a complete and balanced one your pet does well on and you can keep affording. These guides compare the dog and cat food brands sold in NZ supermarkets, pet stores and vets, and explain what the labels actually mean.",
+    start: { title: "Best dog food in NZ", href: "/food/best-dog-food-nz" },
+  },
+  guides: {
+    intro:
+      "Every Healthy Pets guide in one place: flea and worming, joints, gut, skin, teeth, calming, supplements and food, written for NZ cats and dogs and NZ-sold products.",
+  },
+  cats: {
+    intro:
+      "Guides written for cats, who are not small dogs: several dog flea products and many essential oils are toxic to them. Flea and worm cover, dental treats, food, probiotics and calming help for Kiwi cats.",
+    start: { title: "Best flea treatments for cats", href: "/flea-and-worming/best-cat-flea-treatment-nz" },
+  },
+  dogs: {
+    intro:
+      "Guides for NZ dogs, from puppy worming to senior joints: flea and worm products, food, dental chews, ear and skin problems, anxiety, and which human medicines are dangerous.",
+    start: { title: "Best flea treatments for dogs", href: "/flea-and-worming/best-dog-flea-treatment-nz" },
+  },
+};
+
 function label(territory: string) {
   return (
     HUB_LABELS[territory] ??
@@ -32,7 +95,12 @@ function label(territory: string) {
 export async function generateMetadata({ params }: { params: Promise<{ territory: string }> }): Promise<Metadata> {
   const { territory } = await params;
   const name = label(territory);
-  return { title: `${name} (NZ)`, description: `Honest NZ guides and product comparisons for ${name.toLowerCase()}.` };
+  const intro = HUB_INTRO[territory]?.intro;
+  return {
+    title: `${name} (NZ)`,
+    description: intro ? intro.split(". ")[0].replace(/\.$/, "") + "." : `Honest NZ guides and product comparisons for ${name.toLowerCase()}.`,
+    alternates: { canonical: `/${territory}` },
+  };
 }
 
 // Dog-hub sidebar CTA → the dog registration fee calculator.
@@ -59,7 +127,9 @@ export default async function TerritoryPage({ params }: { params: Promise<{ terr
         : territory === "dogs"
           ? getDocsBySpecies("dog")
           : getDocsByTerritory(territory);
+  if (!HUB_INTRO[territory]) notFound();
   const name = label(territory);
+  const hub = HUB_INTRO[territory];
   const isDogs = territory === "dogs";
 
   const cards = docs.length === 0 ? (
@@ -84,6 +154,7 @@ export default async function TerritoryPage({ params }: { params: Promise<{ terr
             <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
               <div>{d.type === "pillar" ? <Badge tone="light">Buyer&apos;s guide</Badge> : <Badge tone="neutral">Guide</Badge>}</div>
               <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 16.5, lineHeight: 1.3, color: "var(--ink)", textWrap: "pretty" }}>{d.title}</div>
+              <div style={{ fontSize: 14, lineHeight: 1.55, color: "var(--ink-soft)", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{d.description}</div>
               <div style={{ marginTop: "auto", paddingTop: 6, fontSize: 13, color: "var(--ink-muted)", display: "flex", alignItems: "center", gap: 6 }}><HPIcon name="check" size={14} color="var(--green-primary)" /> Independent &amp; honest</div>
             </div>
           </Card>
@@ -101,9 +172,13 @@ export default async function TerritoryPage({ params }: { params: Promise<{ terr
         <div style={{ maxWidth: "var(--container)", margin: "0 auto", padding: "clamp(40px,6vw,72px) 20px" }}>
           <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--green-dark)", marginBottom: 10 }}>Healthy Pets</div>
           <h1 style={{ margin: 0, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2rem,1.5rem+2.4vw,3rem)", letterSpacing: "-0.02em", color: "var(--ink)" }}>{name}</h1>
-          <p style={{ margin: "14px 0 0", maxWidth: 560, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
-            Independent, vet-informed NZ advice and the best buys — honest picks, real NZ$ prices.
-          </p>
+          <p style={{ margin: "14px 0 0", maxWidth: 640, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>{hub.intro}</p>
+          {hub.start && (
+            <p style={{ margin: "16px 0 0", fontSize: 16, color: "var(--ink)" }}>
+              <strong>Start here:</strong>{" "}
+              <Link href={hub.start.href} style={{ color: "var(--green-dark)", fontWeight: 600, textDecoration: "underline" }}>{hub.start.title} →</Link>
+            </p>
+          )}
         </div>
       </section>
 

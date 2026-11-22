@@ -2,14 +2,22 @@ import type { MetadataRoute } from "next";
 import { SITE, TERRITORIES } from "@/lib/navigation";
 import { getAllDocs } from "@/lib/content";
 
+// `updated` in frontmatter is "Month YYYY". lastmod used to be the build time on every URL, which
+// tells Google nothing; a real per-article date lets it see which pages actually changed.
+function lastMod(updated?: string): Date | undefined {
+  if (!updated) return undefined;
+  const d = new Date(`1 ${updated}`);
+  return Number.isNaN(d.getTime()) ? undefined : d;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
-  const staticPaths = ["", "/guides", "/about", "/privacy", "/contact", "/editorial-policy", "/tools", "/tools/dog-registration-fees"];
+  const staticPaths = ["", "/guides", "/cats", "/dogs", "/about", "/privacy", "/contact", "/editorial-policy", "/tools", "/tools/dog-registration-fees"];
   const territoryPaths = TERRITORIES.map((t) => t.href);
-  const docPaths = getAllDocs().map((d) => `/${d.territory}/${d.slug}`);
+  const docs = getAllDocs();
 
-  return [...staticPaths, ...territoryPaths, ...docPaths].map((p) => ({
-    url: `${base}${p}`,
-    lastModified: new Date(),
-  }));
+  return [
+    ...[...staticPaths, ...territoryPaths].map((p) => ({ url: `${base}${p}` })),
+    ...docs.map((d) => ({ url: `${base}/${d.territory}/${d.slug}`, lastModified: lastMod(d.updated) })),
+  ];
 }

@@ -7,12 +7,14 @@ import { EmailCapture } from "./EmailCapture";
 import { Figure } from "./Figure";
 import { SourcesList } from "./SourcesList";
 import { Mdx } from "@/components/Mdx";
+import { resolveRelated } from "./RelatedGuides";
 
 const wrap: React.CSSProperties = { maxWidth: 720, margin: "0 auto", padding: "0 20px" };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function ArticleTemplate({ doc }: { doc: any }) {
   const territoryLabel = (doc.territory || "").replace(/-/g, " ");
+  const related = resolveRelated(doc.related);
   return (
     <div>
       <section style={{ background: "var(--green-light)" }}>
@@ -44,6 +46,19 @@ export function ArticleTemplate({ doc }: { doc: any }) {
               <Link href={`/${doc.territory}`} style={{ color: "var(--green-dark)", fontWeight: 600, textDecoration: "underline", fontSize: 15 }}>See all our {territoryLabel} guides &amp; picks →</Link>
             </div>
           </Card>
+
+          {related.length > 0 && (
+            <nav aria-label="Related guides" style={{ margin: "8px 0 32px" }}>
+              <h2 style={{ margin: "0 0 12px", fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.25rem,1.1rem+0.8vw,1.6rem)", color: "var(--ink)" }}>Related guides</h2>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
+                {related.map((r) => (
+                  <li key={r.href}>
+                    <Link href={r.href} style={{ color: "var(--green-dark)", fontWeight: 600, fontSize: 16, textDecoration: "underline" }}>{r.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           {doc.faq?.length > 0 && (
             <div style={{ margin: "8px 0 32px" }}>

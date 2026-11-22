@@ -45,7 +45,24 @@ const TERRITORIES = [
   { pet: "🐩", name: "Gut Health", blurb: "Probiotics & sensitive tummies", href: "/gut-health" },
   { pet: "🐈‍⬛", name: "Skin & Coat", blurb: "Itch relief & shiny fur", href: "/skin-and-coat" },
   { pet: "🐕‍🦺", name: "Dental Care", blurb: "Chews, gels & fresh breath", href: "/dental" },
+  { pet: "🐕", name: "Calming & Anxiety", blurb: "Fireworks, vet trips & stress", href: "/calming" },
+  { pet: "🐩", name: "Supplements", blurb: "Senior dogs & everyday support", href: "/supplements" },
   { pet: "🐈", name: "Food & Nutrition", blurb: "What to feed, how much", href: "/food" },
+];
+
+// Plain text links under the guide cards. Every article should be one click from the
+// homepage: Google found several of these only via the sitemap and never crawled them.
+const MORE_GUIDES = [
+  { title: "How to get rid of fleas in your house", href: "/flea-and-worming/how-to-get-rid-of-fleas-in-house-nz" },
+  { title: "How to get rid of fleas on cats", href: "/flea-and-worming/how-to-get-rid-of-fleas-on-cats" },
+  { title: "Cat flea & worm combo treatments", href: "/flea-and-worming/cat-flea-and-worm-treatment-nz" },
+  { title: "Dog & cat dental care", href: "/dental/dog-and-cat-dental-care-nz" },
+  { title: "Arthritis in dogs", href: "/joint-and-mobility/arthritis-in-dogs-treatment-nz" },
+  { title: "Dog ear infections", href: "/skin-and-coat/dog-ear-infections-cleaning-treatment-nz" },
+  { title: "Dog diarrhoea: causes & what to give", href: "/gut-health/dog-diarrhoea-causes-and-treatment-nz" },
+  { title: "Calming products for anxious dogs", href: "/calming/calming-products-for-anxious-dogs-nz" },
+  { title: "Calming sprays for cats", href: "/calming/calming-sprays-for-cats-nz" },
+  { title: "Can I give my dog human medicine?", href: "/guides/can-i-give-my-dog-human-medicine-nz" },
 ];
 
 // `image` is an id in the lib/images.ts manifest — the same licensed photo the article itself
@@ -59,7 +76,7 @@ const GUIDES = [
 ];
 
 // Which scene gradient each topic tile wears, cycled so no two neighbours match.
-const TERRITORY_TONES = ["tan", "sand", "rose", "clay", "sand", "tan"];
+const TERRITORY_TONES = ["tan", "sand", "rose", "clay", "sand", "tan", "rose", "clay"];
 
 const SCENE_TONES: Record<string, string> = {
   tan: "linear-gradient(135deg, #F2E6D1 0%, #E3CDA9 100%)",
@@ -257,7 +274,7 @@ export default function Home() {
         <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 40px" }}>
           <h2 style={{ margin: 0, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem)", color: "var(--ink)", letterSpacing: "-0.02em" }}>What does your pet need help with?</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }} className="hp-terr-grid">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }} className="hp-terr-grid">
           {/* Tiles carry the warm scene gradients instead of sitting as six identical white
               boxes — the topic grid is the first thing under the hero and it should read as a
               band of colour, not a list. Same palette, turned up. */}
@@ -325,6 +342,19 @@ export default function Home() {
               ))}
             </div>
           </div>
+          <nav aria-label="More guides" style={{ marginTop: 28 }}>
+            <h3 style={{ margin: "0 0 12px", fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 17, color: "var(--ink)" }}>More quick guides</h3>
+            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: "10px 12px" }}>
+              {MORE_GUIDES.map((g) => (
+                <li key={g.href}>
+                  <Link href={g.href} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 16px", borderRadius: "var(--radius-pill)", background: "var(--white)", border: "1px solid var(--border)", color: "var(--green-dark)", fontSize: 14.5, fontWeight: 600, textDecoration: "none" }}>{g.title}</Link>
+                </li>
+              ))}
+            </ul>
+            <p style={{ margin: "16px 0 0", fontSize: 14, color: "var(--ink-muted)" }}>
+              How we pick products and check facts: <Link href="/editorial-policy" style={{ color: "var(--green-dark)", textDecoration: "underline" }}>our editorial policy</Link>.
+            </p>
+          </nav>
         </div>
       </Section>
 

@@ -1,4 +1,5 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { CTAButton } from "@/components/ds/CTAButton";
 import { ComparisonTable } from "@/components/ds/ComparisonTable";
 import { EmailCapture } from "@/components/ds/EmailCapture";
@@ -17,7 +18,7 @@ const components = {
 export function Mdx({ source }: { source: string }) {
   return (
     <div className="prose-content max-w-none">
-      <MDXRemote source={source} components={components} />
+      <MDXRemote source={source} components={components} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
     </div>
   );
 }

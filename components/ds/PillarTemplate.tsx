@@ -12,6 +12,7 @@ import { EmailCapture } from "./EmailCapture";
 import { Figure } from "./Figure";
 import { SourcesList } from "./SourcesList";
 import { Mdx } from "@/components/Mdx";
+import { resolveRelated } from "./RelatedGuides";
 
 function retailerFromKey(key?: string): string | undefined {
   if (!key) return undefined;
@@ -41,6 +42,7 @@ export function PillarTemplate({ doc }: { doc: any }) {
   const budget = (doc.products || []).find((p: any) => !p.topPick) || (doc.products || [])[1];
   const territoryLabel = (doc.territory || "").replace(/-/g, " ");
 
+  const related = resolveRelated(doc.related);
   return (
     <div>
       {/* HEADER */}
@@ -117,17 +119,17 @@ export function PillarTemplate({ doc }: { doc: any }) {
         <div style={{ ...wrap, padding: "0 20px clamp(40px,5vw,56px)" }}><EmailCapture source={`pillar:${doc.slug}`} /></div>
 
         {/* RELATED */}
-        {doc.related?.length > 0 && (
+        {related.length > 0 && (
           <section style={{ background: "var(--section)" }}>
             <div style={{ ...wrap, padding: "clamp(40px,5vw,64px) 20px" }}>
               <Eyebrow>Keep reading</Eyebrow>
               <h2 style={{ margin: "0 0 24px", fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.4rem,1.2rem+1vw,1.9rem)", color: "var(--ink)", letterSpacing: "-0.02em" }}>Related guides</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }} className="hp-related">
-                {doc.related.map((slug: string) => (
-                  <Link key={slug} href={`/${doc.territory}/${slug}`} style={{ textDecoration: "none" }}>
+                {related.map((r) => (
+                  <Link key={r.href} href={r.href} style={{ textDecoration: "none" }}>
                     <Card hoverLift padding="lg" style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}>
                       <span style={{ width: 44, height: 44, borderRadius: "var(--radius-md)", background: "var(--green-light)", display: "grid", placeItems: "center" }}><HPIcon name="leaf" size={22} color="var(--green-primary)" stroke={1.8} /></span>
-                      <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 16.5, lineHeight: 1.3, color: "var(--ink)", textWrap: "pretty" }}>{slug.replace(/-/g, " ")}</div>
+                      <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 16.5, lineHeight: 1.3, color: "var(--ink)", textWrap: "pretty" }}>{r.title}</div>
                     </Card>
                   </Link>
                 ))}
