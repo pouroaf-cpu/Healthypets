@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { TERRITORIES } from "@/lib/navigation";
+import { TERRITORIES, SITE, hubLabel } from "@/lib/navigation";
+import { JsonLd, breadcrumbList } from "@/components/Schema";
 import { getAllDocs, getDocsByTerritory, getDocsBySpecies } from "@/lib/content";
 import { Card } from "@/components/ds/Card";
 import { Badge } from "@/components/ds/Badge";
@@ -14,12 +15,6 @@ import { notFound } from "next/navigation";
 export const dynamicParams = false;
 
 const EXTRA = ["guides", "cats", "dogs"];
-
-const HUB_LABELS: Record<string, string> = {
-  guides: "All Guides",
-  cats: "Cat Health",
-  dogs: "Dog Health",
-};
 
 export function generateStaticParams() {
   return [...TERRITORIES.map((t) => t.href.replace("/", "")), ...EXTRA].map((territory) => ({ territory }));
@@ -84,13 +79,7 @@ const HUB_INTRO: Record<string, { intro: string; start?: { title: string; href: 
   },
 };
 
-function label(territory: string) {
-  return (
-    HUB_LABELS[territory] ??
-    TERRITORIES.find((t) => t.href === `/${territory}`)?.label ??
-    territory.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
-  );
-}
+const label = hubLabel;
 
 export async function generateMetadata({ params }: { params: Promise<{ territory: string }> }): Promise<Metadata> {
   const { territory } = await params;
@@ -168,6 +157,7 @@ export default async function TerritoryPage({ params }: { params: Promise<{ terr
 
   return (
     <div>
+      <JsonLd data={breadcrumbList([{ name: "Home", url: SITE.url }, { name, url: `${SITE.url}/${territory}` }])} />
       <section style={{ background: "var(--green-light)" }}>
         <div style={{ maxWidth: "var(--container)", margin: "0 auto", padding: "clamp(40px,6vw,72px) 20px" }}>
           <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 13, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--green-dark)", marginBottom: 10 }}>Healthy Pets</div>

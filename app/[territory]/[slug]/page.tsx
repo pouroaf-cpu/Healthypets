@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllSlugParams, getDoc } from "@/lib/content";
-import { SITE } from "@/lib/navigation";
+import { SITE, hubLabel } from "@/lib/navigation";
 import { Schema } from "@/components/Schema";
 import { PillarTemplate } from "@/components/ds/PillarTemplate";
 import { ArticleTemplate } from "@/components/ds/ArticleTemplate";
@@ -51,11 +51,17 @@ export default async function ArticlePage({
         title={doc.title}
         description={doc.description}
         url={url}
+        published={doc.published}
         updated={doc.updated}
         author={doc.author}
         image={heroSrc}
         faq={doc.faq}
         sources={doc.sources}
+        breadcrumbs={[
+          { name: "Home", url: SITE.url },
+          { name: hubLabel(territory), url: `${SITE.url}/${territory}` },
+          { name: doc.title, url },
+        ]}
       />
     </>
   );

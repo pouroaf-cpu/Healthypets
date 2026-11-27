@@ -29,7 +29,8 @@ export type DocFrontmatter = {
   type: DocType;
   primaryKeyword?: string;
   nzVolume?: number;
-  updated?: string;
+  published?: string; // ISO date (YYYY-MM-DD), first published
+  updated?: string; // ISO date (YYYY-MM-DD), last meaningful change
   author?: string;
   faq?: QA[];
   products?: Product[];
@@ -77,4 +78,13 @@ export function getDocsBySpecies(species: "cat" | "dog"): Doc[] {
 
 export function getAllSlugParams(): { territory: string; slug: string }[] {
   return getAllDocs().map((d) => ({ territory: d.territory, slug: d.slug }));
+}
+
+// "2026-11-23" -> "November 2026" for the byline. Frontmatter dates are ISO so JSON-LD and the
+// sitemap can use them as-is.
+export function monthYear(iso?: string): string | undefined {
+  if (!iso) return undefined;
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return undefined;
+  return d.toLocaleDateString("en-NZ", { month: "long", year: "numeric", timeZone: "UTC" });
 }

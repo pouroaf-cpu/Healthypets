@@ -63,3 +63,18 @@ export const FOOTER = {
     { label: "Privacy", href: "/privacy" },
   ],
 };
+
+// Display name for a hub (territory, or the guides/cats/dogs collections). Used by the hub page
+// heading and by the BreadcrumbList JSON-LD on hubs and articles.
+const HUB_LABELS: Record<string, string> = {
+  guides: "All Guides",
+  cats: "Cat Health",
+  dogs: "Dog Health",
+};
+export function hubLabel(territory: string): string {
+  return (
+    HUB_LABELS[territory] ??
+    TERRITORIES.find((t) => t.href === `/${territory}`)?.label ??
+    territory.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+  );
+}

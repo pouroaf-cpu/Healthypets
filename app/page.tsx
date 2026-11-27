@@ -10,7 +10,8 @@ import { TrustStrip } from "@/components/ds/TrustStrip";
 import { EmailCapture } from "@/components/ds/EmailCapture";
 import { HPIcon } from "@/components/ds/Icons";
 import { WalkingPet } from "@/components/WalkingPet";
-import { TOOLS } from "@/lib/navigation";
+import { TOOLS, SITE } from "@/lib/navigation";
+import { JsonLd, ORGANIZATION } from "@/components/Schema";
 
 // Homepage — "beige scrapbook edition" ported from the Healthy Pets Design System
 // (claude.ai/design project 3ed375). The warm-brown/beige palette is the SITE-WIDE default
@@ -197,6 +198,12 @@ function Sticky({ children, style = {} }: { children: ReactNode; style?: CSSProp
 export default function Home() {
   return (
     <div className={caveat.variable} style={BEIGE}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [ORGANIZATION, { "@type": "WebSite", "@id": `${SITE.url}/#website`, name: SITE.name, url: SITE.url, publisher: { "@id": ORGANIZATION["@id"] }, inLanguage: "en-NZ" }],
+        }}
+      />
       {/* HERO — busy scrapbook collage */}
       <section style={{ position: "relative", background: "linear-gradient(180deg, #EFE2CE 0%, #F6EFE2 55%, var(--white) 100%)", overflow: "hidden" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, opacity: 0.07, fontSize: 30, color: "#6E4A2B", lineHeight: "64px", letterSpacing: "44px", wordSpacing: "20px", padding: 30, userSelect: "none" }}>

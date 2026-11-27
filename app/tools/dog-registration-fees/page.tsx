@@ -34,12 +34,21 @@ export default function DogRegFeesPage() {
     keywords: ["dog registration fees", "New Zealand", "council", "Dog Control Act 1996", "dog registration cost NZ"],
     temporalCoverage: "2026-07-01/2027-06-30",
     isAccessibleForFree: true,
+    dateModified: META.lastBulkVerified,
+    license: "https://creativecommons.org/licenses/by/4.0/",
     creator: { "@type": "Organization", name: "Healthy Pets", url: "https://www.healthypets.co.nz" },
+    isBasedOn: feeRows.map((r) => r.sourceUrl),
+    distribution: {
+      "@type": "DataDownload",
+      encodingFormat: "text/csv",
+      contentUrl: "https://www.healthypets.co.nz/tools/dog-registration-fees/data.csv",
+    },
     variableMeasured: [
-      "Standard (entire) dog registration fee",
-      "Desexed dog registration fee",
-      "Working dog registration fee",
-      "Registration due date",
+      { "@type": "PropertyValue", name: "Standard (entire) dog registration fee", description: "On-time fee for an entire (not desexed) dog, GST inclusive", unitText: "NZD" },
+      { "@type": "PropertyValue", name: "Desexed dog registration fee", description: "On-time fee for a desexed dog, where the council offers one, GST inclusive", unitText: "NZD" },
+      { "@type": "PropertyValue", name: "Working dog registration fee", description: "On-time fee for a working dog, where the council offers one, GST inclusive", unitText: "NZD" },
+      { "@type": "PropertyValue", name: "Responsible owner registration fee", description: "On-time fee under the council's responsible-owner scheme, where offered, GST inclusive", unitText: "NZD" },
+      { "@type": "PropertyValue", name: "Registration due date", description: "Date the on-time fee must be paid by" },
     ],
   };
   return (
@@ -78,6 +87,12 @@ export default function DogRegFeesPage() {
                   Figures are the on-time / early-payment rate (NZD, GST incl.), last verified {META.lastBulkVerified}.
                 </p>
                 <CouncilFeeTable rows={rows} />
+                <p style={{ margin: "12px 0 0", fontSize: 14, color: "var(--ink-soft)" }}>
+                  <a href="/tools/dog-registration-fees/data.csv" download style={{ color: "var(--green-dark)", fontWeight: 600, textDecoration: "underline" }}>Download the table as CSV</a>
+                  {" "}(one row per council, with its source link). Free to reuse under{" "}
+                  <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank" style={{ color: "var(--green-dark)", textDecoration: "underline" }}>CC BY 4.0</a>
+                  {" "}— please credit Healthy Pets.
+                </p>
               </div>
             );
           })()}
