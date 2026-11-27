@@ -34,6 +34,12 @@ export const TOOLS: Tool[] = [
     blurb:
       "Pick your NZ council and see the dog rego fee payable today, your due date, and any discounts you can claim.",
   },
+  {
+    label: "Dog Microchipping Rules by Council",
+    href: "/tools/dog-microchipping-by-council",
+    blurb:
+      "Which dogs must be microchipped under NZ law, the deadline and fine, and whether your council chips dogs and for how much.",
+  },
 ];
 
 // Content territories (used for category hubs + homepage grid)
