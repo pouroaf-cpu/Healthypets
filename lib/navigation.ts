@@ -46,6 +46,12 @@ export const TOOLS: Tool[] = [
     blurb:
       "What flea, tick and worm treatments cost per month at NZ retailers on 28 November 2026, plus dog wormers ranked by cost per dose.",
   },
+  {
+    label: "Plants Poisonous to Dogs & Cats",
+    href: "/research/plants-poisonous-to-dogs-and-cats-nz",
+    blurb:
+      "114 NZ garden plants, houseplants, fruit trees, weeds and natives checked: which are toxic to dogs or cats, the signs, and a source for each.",
+  },
 ];
 
 // Content territories (used for category hubs + homepage grid)
