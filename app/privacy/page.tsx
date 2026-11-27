@@ -15,6 +15,14 @@ export default function Privacy() {
         If you join our email list we store your email address to send the reminder calendar and
         related updates. We use privacy-respecting analytics to understand how the site is used.
       </p>
+      <h2>Our survey</h2>
+      <p>
+        If you answer our flea and worm survey, we store only the answers you tap, the date, and
+        whether you answered on the survey page or in the pop-up. We don&apos;t store your name,
+        email or IP address with your answers, and we publish only totals and anonymous answers.
+        Your browser remembers that you&apos;ve answered or closed the invitation, so we don&apos;t
+        ask again.
+      </p>
       <h2>Outbound links</h2>
       <p>
         When you click an outbound product link, the retailer may set its own cookies. We

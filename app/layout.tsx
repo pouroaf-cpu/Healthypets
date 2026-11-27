@@ -6,6 +6,7 @@ import { SITE } from "@/lib/navigation";
 import { Header } from "@/components/ds/Header";
 import { Footer } from "@/components/ds/Footer";
 import { Analytics } from "@/components/Analytics";
+import { SurveyPopup } from "@/components/survey/SurveyPopup";
 
 // Self-hosted by Next at build time: no Google round trip, no preconnects, automatic preload,
 // and the fallback is size-adjusted so swapping in causes no layout shift. Only the weights
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <SurveyPopup />
         <Analytics />
         <VercelAnalytics />
       </body>

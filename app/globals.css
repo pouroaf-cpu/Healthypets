@@ -28,6 +28,12 @@
   html { scroll-behavior: smooth; }
 }
 
+/* Survey invitation card slides up; reduced-motion users get it without movement. */
+@keyframes hp-survey-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-survey-pop { animation: hp-survey-in 260ms ease-out; }
+}
+
 /* The single body rule for the site. `app/ds/base.css` deliberately does NOT also style
    `body` — one selector, one place. */
 body {

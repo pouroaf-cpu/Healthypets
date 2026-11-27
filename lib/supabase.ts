@@ -13,3 +13,16 @@ export function supabase(): SupabaseClient | null {
   if (!_client) _client = createClient(url, key, { auth: { persistSession: false } });
   return _client;
 }
+
+// Survey-only client. Production sets SURVEY_SUPABASE_URL / SURVEY_SUPABASE_KEY (same project,
+// same publishable key) so that turning the survey on doesn't also switch on click and signup
+// logging, which read SUPABASE_URL / SUPABASE_KEY. Locally it falls back to those.
+let _survey: SupabaseClient | null = null;
+
+export function surveyDb(): SupabaseClient | null {
+  const url = process.env.SURVEY_SUPABASE_URL || process.env.SUPABASE_URL;
+  const key = process.env.SURVEY_SUPABASE_KEY || process.env.SUPABASE_KEY; // publishable key ONLY
+  if (!url || !key) return null;
+  if (!_survey) _survey = createClient(url, key, { auth: { persistSession: false } });
+  return _survey;
+}

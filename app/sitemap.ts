@@ -12,7 +12,7 @@ function lastMod(updated?: string): Date | undefined {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
-  const staticPaths = ["", "/guides", "/cats", "/dogs", "/about", "/privacy", "/contact", "/editorial-policy", "/tools", "/tools/dog-registration-fees", "/tools/dog-microchipping-by-council"];
+  const staticPaths = ["", "/guides", "/cats", "/dogs", "/about", "/privacy", "/contact", "/editorial-policy", "/tools", "/tools/dog-registration-fees", "/tools/dog-microchipping-by-council", "/research/nz-pet-owner-flea-worm-survey-2027"];
   const territoryPaths = TERRITORIES.map((t) => t.href);
   const docs = getAllDocs();
 
