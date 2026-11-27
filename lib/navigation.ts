@@ -40,6 +40,12 @@ export const TOOLS: Tool[] = [
     blurb:
       "Which dogs must be microchipped under NZ law, the deadline and fine, and whether your council chips dogs and for how much.",
   },
+  {
+    label: "Flea & Worm Treatment Prices (Nov 2026)",
+    href: "/research/flea-and-worm-treatment-prices-nz-2026",
+    blurb:
+      "What flea, tick and worm treatments cost per month at NZ retailers on 28 November 2026, plus dog wormers ranked by cost per dose.",
+  },
 ];
 
 // Content territories (used for category hubs + homepage grid)

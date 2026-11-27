@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "checked": "2026-11-28",
+    "currency": "NZD",
+    "retailers_tried": [
+      {
+        "name": "Animates",
+        "url": "https://www.animates.co.nz",
+        "status": "ok"
+      },
+      {
+        "name": "PetDirect",
+        "url": "https://petdirect.co.nz",
+        "status": "ok"
+      },
+      {
+        "name": "PetDepot",
+        "url": "https://petdepot.co.nz",
+        "status": "blocked",
+        "note": "HTTP 429 on product pages; search page loaded. Not pursued further."
+      },
+      {
+        "name": "Chemist Warehouse",
+        "url": "https://www.chemistwarehouse.co.nz",
+        "status": "no products",
+        "note": "Search is JavaScript-rendered; no product links in static HTML."
+      },
+      {
+        "name": "Farmlands",
+        "url": "https://www.farmlands.co.nz",
+        "status": "no products",
+        "note": "Search is JavaScript-rendered; products not in sitemap."
+      },
+      {
+        "name": "Woolworths",
+        "url": "https://www.woolworths.co.nz",
+        "status": "no products",
+        "note": "Search returned 404."
+      },
+      {
+        "name": "VetPost",
+        "url": "https://www.vetpost.co.nz",
+        "status": "no products",
+        "note": "Homepage loaded; search returned 404; product list not checked."
+      },
+      {
+        "name": "Petstock",
+        "url": "https://www.petstock.co.nz",
+        "status": "blocked",
+        "note": "Reported as blocking; not tried."
+      },
+      {
+        "name": "pet.co.nz",
+        "url": "https://www.pet.co.nz",
+        "status": "blocked",
+        "note": "Reported as blocking; not tried."
+      }
+    ]
+  },
+  "rows": [
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/bravecto-chewable-tablet-flea-treatment-for-medium-dogs-10-to-20kg-1-pack.html",
+      "product_name": "Bravecto Chewable Tablet Flea Treatment for Medium Dogs 10 to 20kg - 1 Pack",
+      "species": "dog",
+      "weight_band": "10 to 20kg",
+      "pack_size": "1 pack",
+      "regular_price_nzd": 87.99,
+      "sale_price_nzd": 61.59,
+      "price_nzd": 61.59,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": " 10 to 20kg - 1 Pac 30% OFF Sale price: $61.59 Price: $87.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/nexgard-chewable-tablet-flea-tick-treatment-for-med-dogs-10-25kg-1-pack.html",
+      "product_name": "Nexgard Chewable Tablet Flea & Tick Treatment for Med Dogs 10-25kg - 1 Pack",
+      "species": "dog",
+      "weight_band": "10-25kg",
+      "pack_size": "1 pack",
+      "regular_price_nzd": 24.99,
+      "sale_price_nzd": 17.49,
+      "price_nzd": 17.49,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "ogs 10-25kg - 1 Pac 30% OFF Sale price: $17.49 Price: $24.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/nexgard-chewable-tablet-flea-tick-treatment-for-med-dogs-10-25kg-3-pack.html",
+      "product_name": "Nexgard Chewable Tablet Flea & Tick Treatment for Med Dogs 10-25kg - 3 Pack",
+      "species": "dog",
+      "weight_band": "10-25kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": 62.99,
+      "sale_price_nzd": 44.09,
+      "price_nzd": 44.09,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "ogs 10-25kg - 3 Pac 30% OFF Sale price: $44.09 Price: $62.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/nexgard-spectra-flea-tick-worm-chewable-treatment-151-30kg-1-pack.html",
+      "product_name": "Nexgard Spectra Flea Tick & Worm Chewable 15.1kg-30kg - 1 Pack",
+      "species": "dog",
+      "weight_band": "15.1kg-30kg",
+      "pack_size": "1 pack",
+      "regular_price_nzd": 38.99,
+      "sale_price_nzd": 25.34,
+      "price_nzd": 25.34,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "5.1kg-30kg - 1 Pack 35% OFF Sale price: $25.34 Price: $38.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/nexgard-spectra-flea-tick-worm-chewable-treatment-151-30kg-3-pack.html",
+      "product_name": "Nexgard Spectra Flea Tick & Worm Chewable 15.1kg-30kg - 3 Pack",
+      "species": "dog",
+      "weight_band": "15.1kg-30kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": 86.99,
+      "sale_price_nzd": 56.54,
+      "price_nzd": 56.54,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "5.1kg-30kg - 3 Pack 35% OFF Sale price: $56.54 Price: $86.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/advocate-flea-treatment-for-dogs-10-25kg-3-pack.html",
+      "product_name": "Advocate Flea Treatment for Dogs 10-25kg - 3 Pack",
+      "species": "dog",
+      "weight_band": "10-25kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": 88.99,
+      "sale_price_nzd": 62.29,
+      "price_nzd": 62.29,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "gs 10-25kg - 3 Pack 30% OFF Sale price: $62.29 Price: $88.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/advantage-flea-treatment-for-dogs-10-25kg-4-pack.html",
+      "product_name": "Advantage Flea Treatment for Dogs 10-25kg - 4 Pack",
+      "species": "dog",
+      "weight_band": "10-25kg",
+      "pack_size": "4 pack",
+      "regular_price_nzd": 90.99,
+      "sale_price_nzd": 63.69,
+      "price_nzd": 63.69,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "gs 10-25kg - 4 Pack 30% OFF Sale price: $63.69 Price: $90.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/frontline-plus-flea-treatment-for-dogs-10-20kg-3-pack.html",
+      "product_name": "Frontline Plus Flea Treatment for Dogs 10-20kg 3 pack",
+      "species": "dog",
+      "weight_band": "10-20kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": 55.99,
+      "sale_price_nzd": 39.19,
+      "price_nzd": 39.19,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "Dogs 10-20kg 3 pack 30% OFF Sale price: $39.19 Price: $55.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/revolution-flea-treatment-for-dogs-10-20kg-3-pack.html",
+      "product_name": "Revolution Flea Treatment for Dogs 10-20kg - 3 Pack",
+      "species": "dog",
+      "weight_band": "10-20kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": 83.99,
+      "sale_price_nzd": 58.79,
+      "price_nzd": 58.79,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "gs 10-20kg - 3 Pack 30% OFF Sale price: $58.79 Price: $83.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/bravecto-plus-spot-on-flea-treatment-for-cats-2pct8-6pct25kg-blue.html",
+      "product_name": "Bravecto Plus Spot On Treatment for Cats 2.8kg-6.25kg - 1 Pack",
+      "species": "cat",
+      "weight_band": "2.8kg-6.25kg",
+      "pack_size": "1 pack",
+      "regular_price_nzd": 92.99,
+      "sale_price_nzd": 65.09,
+      "price_nzd": 65.09,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "8kg-6.25kg - 1 Pack 30% OFF Sale price: $65.09 Price: $92.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/frontline-plus-flea-treatment-for-cats-6-pack.html",
+      "product_name": "Frontline Plus Flea Treatment for Cats 6 pack",
+      "species": "cat",
+      "weight_band": "not stated on page",
+      "pack_size": "6 pack",
+      "regular_price_nzd": 63.99,
+      "sale_price_nzd": 44.79,
+      "price_nzd": 44.79,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "ent for Cats 6 pack 30% OFF Sale price: $44.79 Price: $63.99 Share bvs"
+    },
+    {
+      "retailer": "Animates",
+      "product_url": "https://www.animates.co.nz/milbemax-worm-tablets-for-large-dogs-2-pack.html",
+      "product_name": "Milbemax Worm Tablets for Large Dogs 2 pack",
+      "species": "dog",
+      "weight_band": "large dogs (no kg band on page)",
+      "pack_size": "2 pack",
+      "regular_price_nzd": 53.99,
+      "sale_price_nzd": 37.79,
+      "price_nzd": 37.79,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "r Large Dogs 2 pack 30% OFF Sale price: $37.79 Price: $53.99 Share bvs"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/advocate-dog-10-25kg/",
+      "product_name": "Advocate Spot-On Flea & Worm Treatment for Dogs 10-25kg - 3 Pack",
+      "species": "dog",
+      "weight_band": "10-25kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 59.49,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Advocate Spot-On Flea & Worm Treatment for Dogs 10-25kg - 3 Pack\",\"inProductGroupWithID\":\"1332\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/05/81/db9d1c202ff5f7883a7191bbd12c.png\",\"sku\":\"S"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/advantage-dog-10-25kg/",
+      "product_name": "Advantage Spot-On Flea Treatment for Dogs 10-25kg - 4 Pack",
+      "species": "dog",
+      "weight_band": "10-25kg",
+      "pack_size": "4 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 63.34,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Advantage Spot-On Flea Treatment for Dogs 10-25kg - 4 Pack\",\"inProductGroupWithID\":\"1312\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/08/31/70def6390d40507876154722418c.png\",\"sku\":\"Sku-762"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/revolution-dog/",
+      "product_name": "Revolution Spot-On Flea Treatment for Dogs - 10.1 - 20kg, 3 Pack",
+      "species": "dog",
+      "weight_band": "10.1-20kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 58.58,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Revolution Spot-On Flea Treatment for Dogs - 10.1 - 20kg, 3 Pack\",\"inProductGroupWithID\":\"1685\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/69/02/4eb49d8135f6332fb5b9ecb84dc7.png\",\"sku\":\"S"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/simparica-chewable-dog/",
+      "product_name": "Simparica Flea Tick & Mite Chewable Treatment for Dogs - 10 - 20kg, 1 Pack",
+      "species": "dog",
+      "weight_band": "10-20kg",
+      "pack_size": "1 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 18.82,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Simparica Flea Tick & Mite Chewable Treatment for Dogs - 10 - 20kg, 1 Pack\",\"inProductGroupWithID\":\"1683\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/1a/87/4ae6b03ff6be804986a583c0d32a.png"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/simparica-chewable-dog/",
+      "product_name": "Simparica Flea Tick & Mite Chewable Treatment for Dogs - 10 - 20kg, 3 Pack",
+      "species": "dog",
+      "weight_band": "10-20kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 49.2,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Simparica Flea Tick & Mite Chewable Treatment for Dogs - 10 - 20kg, 3 Pack\",\"inProductGroupWithID\":\"1683\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/9d/72/03e945317e2f160e6d479a89cd12.jpg"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/simparica-trio-flea-treatment/",
+      "product_name": "Simparica Trio Dog Flea Tick & Worm Treatment - 10.1 - 20kg, 1 Pack",
+      "species": "dog",
+      "weight_band": "10.1-20kg",
+      "pack_size": "1 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 22.46,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Simparica Trio Dog Flea Tick & Worm Treatment - 10.1 - 20kg, 1 Pack\",\"inProductGroupWithID\":\"4584\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/4c/cd/85a8a9dac0663391c2ca1891d9f6.png\",\"sku\""
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/simparica-trio-flea-treatment/",
+      "product_name": "Simparica Trio Dog Flea Tick & Worm Treatment - 10.1 - 20kg, 3 Pack",
+      "species": "dog",
+      "weight_band": "10.1-20kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 56.41,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Simparica Trio Dog Flea Tick & Worm Treatment - 10.1 - 20kg, 3 Pack\",\"inProductGroupWithID\":\"4584\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/bf/8b/3b2ee2ec962e2f615ee5c383f03d.png\",\"sku\""
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/bravecto-flea-tick-chewable-treatment-for-dogs/",
+      "product_name": "Bravecto F&T Treatment Chew for Dogs - 10 - 20kg",
+      "species": "dog",
+      "weight_band": "10-20kg",
+      "pack_size": "not stated on page",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 59.49,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Bravecto Flea & Tick Treatment Chew for Dogs - 10 - 20kg\",\"inProductGroupWithID\":\"1176\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/89/e2/9dcb8d186ab1e99e11abc63b2e50.jpg\",\"sku\":\"Sku-831-M"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/advocate-cat-4kg/",
+      "product_name": "Advocate Spot-On Flea & Worm Treatment for Cats - 3 Pack, 4kg+",
+      "species": "cat",
+      "weight_band": "4kg+",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 51.79,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Advocate Spot-On Flea & Worm Treatment for Cats - 3 Pack, 4kg+\",\"inProductGroupWithID\":\"1071\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/ab/38/d8b7516a7770763b98d51ef552c8.png\",\"sku\":\"Sku"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/advocate-cat-4kg/",
+      "product_name": "Advocate Spot-On Flea & Worm Treatment for Cats - 6 Pack, 4kg+",
+      "species": "cat",
+      "weight_band": "4kg+",
+      "pack_size": "6 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 88.89,
+      "in_stock": "OutOfStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Advocate Spot-On Flea & Worm Treatment for Cats - 6 Pack, 4kg+\",\"inProductGroupWithID\":\"1071\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/00/cb/b583a82fba74c0b1c26f3ce67d80.png\",\"sku\":\"Sku"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/advantage-cat-4-8kg/",
+      "product_name": "Advantage Spot-On Flea Treatment for Cats 4-8kg - 4 Pack",
+      "species": "cat",
+      "weight_band": "4-8kg",
+      "pack_size": "4 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 55.36,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Advantage Spot-On Flea Treatment for Cats 4-8kg - 4 Pack\",\"inProductGroupWithID\":\"1133\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/ed/c7/4c601d335a707668b5ca66a2ab9c.png\",\"sku\":\"Sku-747-4"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/revolution-plus-cat/",
+      "product_name": "Revolution Plus Spot-On Flea Tick & Worm Treatment for Cats - 2.5 - 5kg, 1 Pack",
+      "species": "cat",
+      "weight_band": "2.5-5kg",
+      "pack_size": "1 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 20.99,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Revolution Plus Spot-On Flea Tick & Worm Treatment for Cats - 2.5 - 5kg, 1 Pack\",\"inProductGroupWithID\":\"1684\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/91/57/37c8d74e134626acedf882822c3"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/revolution-plus-cat/",
+      "product_name": "Revolution Plus Spot-On Flea Tick & Worm Treatment for Cats - 2.5 - 5kg, 3 Pack",
+      "species": "cat",
+      "weight_band": "2.5-5kg",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 57.11,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Revolution Plus Spot-On Flea Tick & Worm Treatment for Cats - 2.5 - 5kg, 3 Pack\",\"inProductGroupWithID\":\"1684\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/4f/61/a97703a47decaf37c5f3f3163c3"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/frontline-plus-cat/",
+      "product_name": "Frontline Plus Spot-On F&T Treatment for Cats - 3 Pack",
+      "species": "cat",
+      "weight_band": "not banded (page says up to 10kg)",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 28.13,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Frontline Plus Spot-On Flea & Tick Treatment for Cats - 3 Pack\",\"inProductGroupWithID\":\"1336\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/dd/ac/cbb2d5bcdfc1e6859498f073c086.jpg\",\"sku\":\"SKU"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/frontline-plus-cat/",
+      "product_name": "Frontline Plus Spot-On F&T Treatment for Cats - 6 Pack",
+      "species": "cat",
+      "weight_band": "not banded (page says up to 10kg)",
+      "pack_size": "6 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 46.19,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Frontline Plus Spot-On Flea & Tick Treatment for Cats - 6 Pack\",\"inProductGroupWithID\":\"1336\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/b2/be/d035e8655e00d367d458f3e28b4c.jpg\",\"sku\":\"SKU"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/milbemax-wormer-for-dogs/",
+      "product_name": "Milbemax Worming Tablets for Dogs - Over 5kg - 2 Pack",
+      "species": "dog",
+      "weight_band": "over 5kg (dogs 5-50kg)",
+      "pack_size": "2 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 37.51,
+      "in_stock": "OutOfStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Milbemax Worming Tablets for Dogs - Over 5kg - 2 Pack\",\"inProductGroupWithID\":\"1306\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/ea/16/3135a90a780feb3577da731710cf.jpg\",\"sku\":\"1578-5-50KG-"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/drontal-tasty-bone-allwormer-for-dogs/",
+      "product_name": "Drontal Tasty Bone Dog Allwormer - 35kg - 2 Pack",
+      "species": "dog",
+      "weight_band": "35kg (20-35kg band)",
+      "pack_size": "2 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 38.14,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Drontal Tasty Bone Dog Allwormer - 35kg - 2 Pack\",\"inProductGroupWithID\":\"8331\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/5d/24/76f148826b516653e1fc6db00493.png\",\"sku\":\"13716-35kg\",\"weig"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/drontal-tasty-bone-allwormer-for-dogs/",
+      "product_name": "Drontal Tasty Bone Dog Allwormer - 10kg - 2 Pack",
+      "species": "dog",
+      "weight_band": "10kg (>15-20kg band)",
+      "pack_size": "2 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 16.79,
+      "in_stock": "OutOfStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Drontal Tasty Bone Dog Allwormer - 10kg - 2 Pack\",\"inProductGroupWithID\":\"8331\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/ed/3f/a4e8201bfd85354fe088e42a410d.png\",\"sku\":\"13716-10kg\",\"weig"
+    },
+    {
+      "retailer": "PetDirect",
+      "product_url": "https://petdirect.co.nz/p/endogard-allwormer-for-cats-dogs/",
+      "product_name": "Endogard Cat & Dog Allwormer Tablets - 20kg - 3 Pack Large Dog",
+      "species": "dog",
+      "weight_band": "20kg (Large Dog)",
+      "pack_size": "3 pack",
+      "regular_price_nzd": null,
+      "sale_price_nzd": null,
+      "price_nzd": 25.89,
+      "in_stock": "InStock (schema.org)",
+      "checked": "2026-11-28",
+      "evidence": "\"name\":\"Endogard Cat & Dog Allwormer Tablets - 20kg - 3 Pack Large Dog\",\"inProductGroupWithID\":\"1454\",\"image\":\"https://cdn.petdirect.co.nz/cache/640w/c7/a9/33e2320a8d57307573c9664fda83.jpg\",\"sku\":\"SKU"
+    }
+  ],
+  "dosing": [
+    {
+      "product": "Milbemax Worming Tablets for Dogs (2 pack)",
+      "interval": "Puppies at 2, 4, 8, 12 weeks, then monthly to 6 months, then every 3 months",
+      "tablets_per_20kg_dose": 1,
+      "dose_basis": "5-25kg = 1 tablet; 25-50kg = 2 tablets",
+      "source_url": "https://petdirect.co.nz/p/milbemax-wormer-for-dogs/"
+    },
+    {
+      "product": "Drontal Tasty Bone Dog Allwormer 35kg (2 pack)",
+      "interval": "Monthly to 6 months, then every 3 months",
+      "tablets_per_20kg_dose": 1,
+      "dose_basis": "20-35kg = 1 tablet",
+      "source_url": "https://petdirect.co.nz/p/drontal-tasty-bone-allwormer-for-dogs/"
+    },
+    {
+      "product": "Drontal Tasty Bone Dog Allwormer 10kg (2 pack)",
+      "interval": "Monthly to 6 months, then every 3 months",
+      "tablets_per_20kg_dose": 2,
+      "dose_basis": ">15-20kg = 2 tablets",
+      "source_url": "https://petdirect.co.nz/p/drontal-tasty-bone-allwormer-for-dogs/"
+    },
+    {
+      "product": "Endogard Cat & Dog Allwormer Tablets (3 pack, 20kg)",
+      "interval": "Adult dogs and cats: every 3 months",
+      "tablets_per_20kg_dose": "dose not stated",
+      "source_url": "https://petdirect.co.nz/p/endogard-allwormer-for-cats-dogs/"
+    },
+    {
+      "product": "Bravecto Flea & Tick Chew for Dogs 10-20kg",
+      "interval": "Every 3 months",
+      "source_url": "https://petdirect.co.nz/p/bravecto-flea-tick-chewable-treatment-for-dogs/"
+    },
+    {
+      "product": "Simparica Trio Dog 10.1-20kg",
+      "interval": "Monthly",
+      "source_url": "https://petdirect.co.nz/p/simparica-trio-flea-treatment/"
+    },
+    {
+      "product": "Bravecto Plus Spot On for Cats 2.8-6.25kg",
+      "interval": "Every 3 months (separate wormer still recommended for tapeworm)",
+      "source_url": "https://www.animates.co.nz/bravecto-plus-spot-on-flea-treatment-for-cats-2pct8-6pct25kg-blue.html"
+    },
+    {
+      "product": "Advocate Spot-On for Cats 4kg+",
+      "interval": "Monthly",
+      "source_url": "https://petdirect.co.nz/p/advocate-cat-4kg/"
+    },
+    {
+      "product": "Frontline Plus Spot-On for Cats (up to 10kg)",
+      "interval": "Monthly (repeat every 30 days)",
+      "source_url": "https://petdirect.co.nz/p/frontline-plus-cat/"
+    }
+  ]
+}

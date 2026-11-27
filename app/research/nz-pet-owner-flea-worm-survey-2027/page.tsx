@@ -133,6 +133,7 @@ export default async function SurveyPage() {
             <h2 style={h2}>Related</h2>
             <ul style={{ margin: 0, paddingLeft: 20, fontSize: 15.5, lineHeight: 1.9 }}>
               <li><Link href="/flea-and-worming" style={a}>Flea and worming guides</Link></li>
+              <li><Link href="/research/flea-and-worm-treatment-prices-nz-2026" style={a}>What flea and worm treatment costs per month in NZ (November 2026 price check)</Link></li>
               <li><Link href="/tools/dog-microchipping-by-council" style={a}>Dog microchipping rules by council</Link></li>
             </ul>
           </div>
