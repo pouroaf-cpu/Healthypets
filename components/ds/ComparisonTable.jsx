@@ -26,6 +26,7 @@ function Packshot({ linkKey, size = 56 }) {
 }
 
 function Stars({ value }) {
+  if (value == null || value === "") return <span style={{ color: "var(--ink-muted, inherit)", fontSize: "13px" }}>Not rated</span>;
   const full = Math.round(value || 0);
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}>

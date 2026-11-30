@@ -53,6 +53,7 @@ export function retailerFromKey(key?: string): string | undefined {
   if (key.includes("petstock")) return "petstock";
   if (key.includes("animates")) return "animates";
   if (key.includes("vetpost")) return "vetpost";
+  if (key.startsWith("kooky")) return "kooky";
   return undefined;
 }
 

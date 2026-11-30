@@ -3,7 +3,7 @@
 // and every page that uses that key updates instantly. Never hard-code prices —
 // the CTA sends users to the retailer where the live price lives.
 //
-// Programs aren't approved yet, so every key currently resolves to the retailer's
+// Kooky Kibble is live (PRODUCT_URLS). The other programs aren't approved yet, so their keys resolve to the retailer's
 // homepage. Once Linkshop (Pet Direct) / Commission Factory (Petstock) are live,
 // replace a retailer's base — or a single product line — with the real tracking URL.
 
@@ -12,7 +12,40 @@ const RETAILERS = {
   petstock: "https://www.petstock.co.nz/",
   animates: "https://www.animates.co.nz/",
   vetpost: "https://www.vetpost.co.nz/",
+  kooky: "https://kookykibble.co.nz/",
 } as const;
+
+// Kooky Kibble affiliate program (UpPromote, approved 30 Nov 2026): 5% per order, 365-day cookie.
+// A product link is the product page plus our ref; the dashboard's "Get product link" makes the same URL.
+const KOOKY_REF = "sca_ref=12867519.kLI4l7gxcEWhIlJ";
+const kooky = (handle?: string) => `https://kookykibble.co.nz/${handle ? `products/${handle}` : ""}?${KOOKY_REF}`;
+
+// Keys with their own tracking URL. Anything not listed here falls back to its retailer's base.
+const PRODUCT_URLS: Record<string, string> = {
+  "kooky-home": kooky(),
+  "kooky-dog-grain-free": kooky("grain-free-adult-dog-food"),
+  "kooky-dog-with-grains": kooky("dog-food-with-grains"),
+  "kooky-cat-grain-free": kooky("grain-free-cat-food-for-all-life-stages"),
+  "kooky-cat-with-grains": kooky("cat-food-with-grains-for-all-life-stages"),
+  "kooky-dog-trial": kooky("kooky-kibble-dog-food-starter-kit"),
+  "kooky-cat-trial": kooky("kooky-kibble-cat-food-starter-kit"),
+  "kooky-dog-feast": kooky("kookyfeast-12kg-dog-food-freeze-dried-treats"),
+  "kooky-cat-feast": kooky("kookyfeast-3kg-cat-food-freeze-dried-treats"),
+  "kooky-dental-treats": kooky("kooky-dental-treats"),
+  "kooky-freeze-dried-toppers": kooky("kooky-kibble-freeze-dried-meal-toppers-or-treats"),
+  "kooky-dog-treats": kooky("new-zealand-dog-treats"),
+  "kooky-knomnoms-training-treats": kooky("knomnoms-assorted-dog-treats"),
+  "kooky-licky-cat-treats": kooky("awesome-pawsome-licky-licky-cat-treats"),
+  "kooky-wishbone-urinary-topper": kooky("wishbone-urinary-care-cat-food-topper"),
+  "kooky-bundle-dog-kibble-treats": kooky("dog-kibbles-and-dog-treats-bundle-deals"),
+  "kooky-bundle-dog-full-bowl": kooky("kooky-kibble-full-bowl-bundle"),
+  "kooky-bundle-cat-kibble-topper": kooky("new-zealand-cat-kibbles-and-cat-meal-topper-bundle-deals"),
+  "kooky-bundle-cat-essentials": kooky("kooky-kibble-grain-free-cat-essentials-bundle"),
+  "kooky-bundle-cat-kibble-licks": kooky("kibble-licks-cat-bundle"),
+  "kooky-litter": kooky("kooky-litter-flushable-tofu-cat-litter"),
+  "kooky-poop-bags": kooky("kooky-krap-katcher-biodegradable-dog-cat-poop-bags-with-led-holder"),
+  "kooky-collar-scrunchie-set": kooky("kooky-matchy-mate-scrunchie-pet-collar-set"),
+};
 
 type Retailer = keyof typeof RETAILERS;
 
@@ -98,10 +131,12 @@ const PRODUCTS: Record<string, Retailer> = {
   "petstock-k9-natural-dog": "petstock",
   "animates-black-hawk-dog": "animates",
   "animates-purina-pro-plan-dog": "animates",
+  // ── Kooky Kibble (real tracking URLs in PRODUCT_URLS) ──
+  ...Object.fromEntries(Object.keys(PRODUCT_URLS).map((k) => [k, "kooky" as const])),
 };
 
 export const AFFILIATE_LINKS: Record<string, string> = Object.fromEntries(
-  Object.entries(PRODUCTS).map(([key, retailer]) => [key, RETAILERS[retailer]]),
+  Object.entries(PRODUCTS).map(([key, retailer]) => [key, PRODUCT_URLS[key] ?? RETAILERS[retailer]]),
 );
 
 export function resolveLink(key: string): string | null {

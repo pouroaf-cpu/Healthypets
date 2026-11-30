@@ -21,6 +21,7 @@ function retailerFromKey(key?: string): string | undefined {
   if (key.includes("petstock")) return "Petstock";
   if (key.includes("animates")) return "Animates";
   if (key.includes("vetpost")) return "Vetpost";
+  if (key.startsWith("kooky")) return "Kooky Kibble";
   return undefined;
 }
 

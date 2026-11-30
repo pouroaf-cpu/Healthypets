@@ -13,6 +13,13 @@ const components = {
   EmailCapture,
   Figure,
   Callout,
+  // Plain markdown links to /go/ are affiliate links: mark them sponsored, like CTAButton does.
+  a: ({ href, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) =>
+    href?.startsWith("/go/") ? (
+      <a href={href} rel="sponsored nofollow noopener" target="_blank" {...props} />
+    ) : (
+      <a href={href} {...props} />
+    ),
 };
 
 export function Mdx({ source }: { source: string }) {
