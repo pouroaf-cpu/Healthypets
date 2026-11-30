@@ -37,7 +37,7 @@ function H2({ children }: { children: React.ReactNode }) {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function PillarTemplate({ doc }: { doc: any }) {
   const products = (doc.products || []).map((p: any) => ({
-    product: p.name, bestFor: p.bestFor, protects: p.protects, rating: p.rating,
+    product: p.name, bestFor: p.bestFor, protects: p.protects,
     linkKey: p.linkKey, retailer: retailerFromKey(p.linkKey), topPick: p.topPick,
   }));
   const premium = (doc.products || []).find((p: any) => p.topPick) || (doc.products || [])[0];
@@ -99,8 +99,8 @@ export function PillarTemplate({ doc }: { doc: any }) {
             <>
               <H2>Our budget &amp; premium picks</H2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18, margin: "8px 0 40px" }} className="hp-picks">
-                {budget && <TopPick kind="budget" product={budget.name} tagline={budget.bestFor} rating={budget.rating} retailer={retailerFromKey(budget.linkKey)} linkKey={budget.linkKey} />}
-                {premium && <TopPick kind="premium" product={premium.name} tagline={premium.bestFor} rating={premium.rating} retailer={retailerFromKey(premium.linkKey)} linkKey={premium.linkKey} />}
+                {budget && <TopPick kind="budget" product={budget.name} tagline={budget.bestFor} retailer={retailerFromKey(budget.linkKey)} linkKey={budget.linkKey} />}
+                {premium && <TopPick kind="premium" product={premium.name} tagline={premium.bestFor} retailer={retailerFromKey(premium.linkKey)} linkKey={premium.linkKey} />}
               </div>
             </>
           )}

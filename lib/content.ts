@@ -13,7 +13,6 @@ export type Product = {
   name: string;
   bestFor: string;
   protects: string; // e.g. "Fleas, worms, ticks"
-  rating?: string; // e.g. "4.7"
   linkKey: string; // key in affiliate-links map
   topPick?: boolean;
 };

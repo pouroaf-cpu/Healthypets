@@ -25,20 +25,7 @@ function Packshot({ linkKey, size = 56 }) {
   );
 }
 
-function Stars({ value }) {
-  if (value == null || value === "") return <span style={{ color: "var(--ink-muted, inherit)", fontSize: "13px" }}>Not rated</span>;
-  const full = Math.round(value || 0);
-  return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}>
-      <span aria-hidden="true" style={{ color: "var(--rating-star)", letterSpacing: "1px", fontSize: "14px" }}>
-        {"★".repeat(full)}<span style={{ color: "var(--border-strong)" }}>{"★".repeat(5 - full)}</span>
-      </span>
-      {value != null && <span style={{ fontWeight: 600, fontSize: "13px", color: "var(--ink)" }}>{Number(value).toFixed(1)}</span>}
-    </span>
-  );
-}
-
-// Responsive product comparison. rows: [{ product, bestFor, protects, price, rating, retailer, linkKey, topPick, note }]
+// Responsive product comparison. rows: [{ product, bestFor, protects, price, retailer, linkKey, topPick, note }]
 //
 // Both the mobile card list and the desktop table are rendered server-side and toggled
 // with a CSS media query (`.hp-ct-cards` / `.hp-ct-table`). This is deliberate: an earlier
@@ -78,7 +65,6 @@ export function ComparisonTable({ rows = [], style = {} }) {
               <Packshot linkKey={r.linkKey} size={52} />
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px", flex: 1 }}>
                 <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "17px", color: "var(--ink)" }}>{r.product}</div>
-                <Stars value={r.rating} />
               </div>
             </div>
             <dl style={{ margin: "12px 0 16px", display: "grid", gridTemplateColumns: "auto 1fr", gap: "7px 14px", fontSize: "14px" }}>
@@ -96,7 +82,7 @@ export function ComparisonTable({ rows = [], style = {} }) {
         <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, minWidth: "720px" }}>
           <thead>
             <tr>
-              <th style={th}>Product</th><th style={th}>Best for</th><th style={th}>Protects against</th><th style={th}>Price (NZ$)</th><th style={th}>Rating</th><th style={{ ...th, textAlign: "right" }}></th>
+              <th style={th}>Product</th><th style={th}>Best for</th><th style={th}>Protects against</th><th style={th}>Price (NZ$)</th><th style={{ ...th, textAlign: "right" }}></th>
             </tr>
           </thead>
           <tbody>
@@ -115,7 +101,6 @@ export function ComparisonTable({ rows = [], style = {} }) {
                 <td style={td}>{r.bestFor}</td>
                 <td style={td}>{r.protects}</td>
                 <td style={{ ...td, fontWeight: 600, color: "var(--ink)", whiteSpace: "nowrap" }}>{r.price || "—"}</td>
-                <td style={td}><Stars value={r.rating} /></td>
                 <td style={{ ...td, textAlign: "right", borderRadius: "0 var(--radius-md) var(--radius-md) 0" }}>
                   <CTAButton retailer={r.retailer} linkKey={r.linkKey} href={r.href} position="comparison_table" size="sm" />
                 </td>
