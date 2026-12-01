@@ -9,12 +9,14 @@ import { SourcesList } from "./SourcesList";
 import { Mdx } from "@/components/Mdx";
 import { resolveRelated } from "./RelatedGuides";
 import { monthYear } from "@/lib/content";
+import { hubLabel } from "@/lib/navigation";
+import { OnThisPage } from "./OnThisPage";
 
 const wrap: React.CSSProperties = { maxWidth: 720, margin: "0 auto", padding: "0 20px" };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function ArticleTemplate({ doc }: { doc: any }) {
-  const territoryLabel = (doc.territory || "").replace(/-/g, " ");
+  const territoryLabel = hubLabel(doc.territory || "");
   const related = resolveRelated(doc.related);
   return (
     <div>
@@ -37,6 +39,7 @@ export function ArticleTemplate({ doc }: { doc: any }) {
               <Figure id={doc.image} alt={doc.title} aspect="16 / 9" priority rounded />
             </div>
           )}
+          <OnThisPage body={doc.body} />
           <Mdx source={doc.body} />
 
           {/* Link up to the pillar / territory */}

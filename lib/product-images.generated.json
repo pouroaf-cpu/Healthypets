@@ -34,6 +34,51 @@
     "alt": "Thundershirt — product photo",
     "sourceUrl": "https://www.animates.co.nz/thundershirt-grey-dog-calming-polo-small.html"
   },
+  "kooky-cat-grain-free": {
+    "src": "/product-images/kooky-cat-grain-free.png",
+    "alt": "Kooky Kibble grain-free cat food — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/grain-free-cat-food-for-all-life-stages"
+  },
+  "kooky-cat-trial": {
+    "src": "/product-images/kooky-cat-trial.png",
+    "alt": "Kooky Kibble cat food trial bundle — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/kooky-kibble-cat-food-starter-kit"
+  },
+  "kooky-cat-with-grains": {
+    "src": "/product-images/kooky-cat-with-grains.png",
+    "alt": "Kooky Kibble cat food with grains — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/cat-food-with-grains-for-all-life-stages"
+  },
+  "kooky-collar-scrunchie-set": {
+    "src": "/product-images/kooky-collar-scrunchie-set.png",
+    "alt": "Kooky Matchy Mate scrunchie and collar set — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/kooky-matchy-mate-scrunchie-pet-collar-set"
+  },
+  "kooky-dog-grain-free": {
+    "src": "/product-images/kooky-dog-grain-free.png",
+    "alt": "Kooky Kibble grain-free adult dog food — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/grain-free-adult-dog-food"
+  },
+  "kooky-dog-trial": {
+    "src": "/product-images/kooky-dog-trial.png",
+    "alt": "Kooky Kibble dog food trial bundle — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/kooky-kibble-dog-food-starter-kit"
+  },
+  "kooky-dog-with-grains": {
+    "src": "/product-images/kooky-dog-with-grains.png",
+    "alt": "Kooky Kibble dog food with grains — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/dog-food-with-grains"
+  },
+  "kooky-litter": {
+    "src": "/product-images/kooky-litter.png",
+    "alt": "Kooky Litter flushable tofu cat litter — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/kooky-litter-flushable-tofu-cat-litter"
+  },
+  "kooky-poop-bags": {
+    "src": "/product-images/kooky-poop-bags.png",
+    "alt": "Kooky Krap Katcher poop bags — product photo",
+    "sourceUrl": "https://kookykibble.co.nz/products/kooky-krap-katcher-biodegradable-dog-cat-poop-bags-with-led-holder"
+  },
   "petdirect-4cyte-canine": {
     "src": "/product-images/petdirect-4cyte-canine.webp",
     "alt": "4CYTE Canine — product photo",

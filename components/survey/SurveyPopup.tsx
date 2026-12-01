@@ -6,7 +6,8 @@ import { SURVEY_PATH } from "@/lib/survey";
 import { DONE_KEY, SurveyForm } from "./SurveyForm";
 
 // Small corner card inviting readers to the flea and worm survey. Non-modal: the page stays usable.
-// Shows once per visit, after 30 s or half a page of scrolling. Never again after an answer is
+// Shows once per visit, only after the reader has scrolled 60% of the page (no timer: a card
+// that pops up while someone is still reading the top pick covers the buttons they came for). Never again after an answer is
 // saved, and not for 30 days after "No thanks". Every storage call is guarded: if storage is
 // blocked the card just behaves as a fresh visit.
 
@@ -41,11 +42,10 @@ export function SurveyPopup() {
     };
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max > 0.5) show();
+      if (max > 0 && window.scrollY / max > 0.6) show();
     };
-    const timer = window.setTimeout(show, 30000);
     window.addEventListener("scroll", onScroll, { passive: true });
-    function cleanup() { window.clearTimeout(timer); window.removeEventListener("scroll", onScroll); }
+    function cleanup() { window.removeEventListener("scroll", onScroll); }
     return cleanup;
   }, [path]);
 

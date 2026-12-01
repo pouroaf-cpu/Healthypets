@@ -10,6 +10,7 @@ import { track, retailerFromKey, pagePath } from "@/lib/analytics";
 export function CTAButton({
   children = "Check price",
   retailer,
+  product,
   linkKey,
   href,
   size = "md",
@@ -23,7 +24,8 @@ export function CTAButton({
     md: { padding: "13px 22px", fontSize: "15px" },
     lg: { padding: "16px 28px", fontSize: "16px" },
   };
-  const label = retailer ? `Check price at ${retailer}` : children;
+  // `product` names the item when several buttons sit together, so each one says what it opens.
+  const label = retailer ? (product ? `Check ${product} price at ${retailer}` : `Check price at ${retailer}`) : children;
   const target = linkKey ? `/go/${linkKey}` : href || "#";
 
   // Fire the affiliate-click event before the browser opens the new tab. The /go route
@@ -40,7 +42,7 @@ export function CTAButton({
 
   const base = {
     display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px",
-    fontFamily: "var(--font-heading)", fontWeight: 600, lineHeight: 1, color: "#fff",
+    fontFamily: "var(--font-heading)", fontWeight: 600, lineHeight: 1.25, textAlign: "center", color: "#fff",
     background: "var(--coral-cta)", border: "none", borderRadius: "var(--radius-pill)",
     boxShadow: "var(--shadow-cta)", cursor: "pointer", textDecoration: "none",
     width: fullWidth ? "100%" : "auto", boxSizing: "border-box",

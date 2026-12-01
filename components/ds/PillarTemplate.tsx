@@ -14,6 +14,8 @@ import { SourcesList } from "./SourcesList";
 import { Mdx } from "@/components/Mdx";
 import { resolveRelated } from "./RelatedGuides";
 import { monthYear } from "@/lib/content";
+import { hubLabel } from "@/lib/navigation";
+import { OnThisPage } from "./OnThisPage";
 
 function retailerFromKey(key?: string): string | undefined {
   if (!key) return undefined;
@@ -42,7 +44,7 @@ export function PillarTemplate({ doc }: { doc: any }) {
   }));
   const premium = (doc.products || []).find((p: any) => p.topPick) || (doc.products || [])[0];
   const budget = (doc.products || []).find((p: any) => !p.topPick) || (doc.products || [])[1];
-  const territoryLabel = (doc.territory || "").replace(/-/g, " ");
+  const territoryLabel = hubLabel(doc.territory || "");
 
   const related = resolveRelated(doc.related);
   return (
@@ -63,13 +65,6 @@ export function PillarTemplate({ doc }: { doc: any }) {
 
       <article style={{ background: "var(--white)" }}>
         <div style={{ ...wrap, padding: "clamp(32px,5vw,56px) 20px" }}>
-          {/* HERO IMAGE */}
-          {doc.image && (
-            <div style={{ marginTop: -8, marginBottom: 28 }}>
-              <Figure id={doc.image} alt={doc.title} aspect="16 / 9" priority rounded />
-            </div>
-          )}
-
           {/* QUICK VERDICT */}
           {doc.description && (
             <Card highlight padding="lg" style={{ marginBottom: 28 }}>
@@ -82,6 +77,15 @@ export function PillarTemplate({ doc }: { doc: any }) {
               )}
             </Card>
           )}
+
+          {/* HERO IMAGE: after the verdict, so the answer and its button sit on the first screen */}
+          {doc.image && (
+            <div style={{ marginBottom: 28 }}>
+              <Figure id={doc.image} alt={doc.title} aspect="16 / 9" priority rounded />
+            </div>
+          )}
+
+          <OnThisPage body={doc.body} />
 
           {/* WRITER'S BODY (MDX) */}
           <Mdx source={doc.body} />

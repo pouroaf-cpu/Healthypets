@@ -66,10 +66,12 @@ body {
 .hp-skip:focus-visible { transform: translateY(0); }
 
 /* MDX article prose */
-.prose-content { line-height: 1.7; color: var(--ink-soft); }
+.prose-content { line-height: 1.7; color: var(--ink); font-size: 1.0625rem; }
+.prose-content h2 { scroll-margin-top: 88px; }
 .prose-content h2 { font-family: var(--font-heading); font-size: 1.6rem; margin-top: 2.2rem; margin-bottom: 0.6rem; color: var(--ink); }
 .prose-content h3 { font-family: var(--font-heading); font-size: 1.25rem; margin-top: 1.6rem; margin-bottom: 0.4rem; color: var(--ink); }
 .prose-content p { margin-bottom: 1rem; }
+.prose-content > a[rel~="sponsored"] { margin: 0 10px 12px 0; }
 .prose-content a { color: var(--green-dark); text-decoration: underline; }
 .prose-content ul { list-style: disc; padding-left: 1.4rem; margin-bottom: 1rem; }
 .prose-content ol { list-style: decimal; padding-left: 1.4rem; margin-bottom: 1rem; }
@@ -79,3 +81,8 @@ body {
 .prose-content thead th { background: var(--green-light); color: var(--ink); font-family: var(--font-heading); font-weight: 600; text-align: left; }
 .prose-content th, .prose-content td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; min-width: 120px; }
 .prose-content tbody tr:nth-child(even) td { background: var(--section); }
+
+/* "On this page" list at the top of long guides */
+.hp-toc { margin: 0 0 28px; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--section); }
+.hp-toc ol { margin: 8px 0 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.hp-toc a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; font-size: 15.5px; line-height: 1.4; }
