@@ -758,5 +758,104 @@
       "license": "Pexels",
       "licenseUrl": "https://www.pexels.com/license/"
     }
+  },
+  "dog-food-price-per-kg-nz-hero": {
+    "src": "/images/dog-food-price-per-kg-nz-hero.jpg",
+    "alt": "bowl of dry dog food on a wooden floor",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/overhead-shot-of-dog-food-in-a-white-and-blue-bowl-4432260/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "kooky-kibble-nz-hero": {
+    "src": "/images/kooky-kibble-nz-hero.jpg",
+    "alt": "cat and small dog sitting together",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/a-portrait-of-a-little-cat-and-dog-16440218/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "kooky-kibble-vs-black-hawk-hero": {
+    "src": "/images/kooky-kibble-vs-black-hawk-hero.jpg",
+    "alt": "dry food being poured into a pet bowl",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/hand-putting-dog-treats-on-bowl-8434637/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "kooky-kibble-bundles-compared-hero": {
+    "src": "/images/kooky-kibble-bundles-compared-hero.jpg",
+    "alt": "bone-shaped dog treats on paper",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/dog-treats-laid-on-brown-cardboard-8121142/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "biodegradable-dog-poop-bags-nz-hero": {
+    "src": "/images/biodegradable-dog-poop-bags-nz-hero.jpg",
+    "alt": "happy dog on a lead by the water",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/close-up-photo-of-a-brown-dog-13228217/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "flushable-tofu-cat-litter-nz-hero": {
+    "src": "/images/flushable-tofu-cat-litter-nz-hero.jpg",
+    "alt": "cat standing on a bath in a bathroom",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/medium-haired-white-and-black-cat-on-tub-1662529/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "tofu-vs-clay-cat-litter-hero": {
+    "src": "/images/tofu-vs-clay-cat-litter-hero.jpg",
+    "alt": "cat lying beside a litter tray",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/cute-cat-lying-on-floor-at-home-18188299/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "how-to-choose-a-dog-or-cat-collar-nz-hero": {
+    "src": "/images/how-to-choose-a-dog-or-cat-collar-nz-hero.jpg",
+    "alt": "black dog wearing a pink collar",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/close-up-of-patterdale-terrier-dog-in-a-pink-collar-19258623/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "tool-dog-registration-fees": {
+    "src": "/images/tool-dog-registration-fees.jpg",
+    "alt": "puppy wearing a collar with a name tag",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/a-dog-sitting-on-the-grass-6177132/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "tool-dog-microchipping-by-council": {
+    "src": "/images/tool-dog-microchipping-by-council.jpg",
+    "alt": "vet checking a dog on an exam table",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/man-in-blue-scrub-suit-checking-up-a-dog-6235114/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  },
+  "tool-plants-poisonous": {
+    "src": "/images/tool-plants-poisonous.jpg",
+    "alt": "kitten peering over a planter of houseplants",
+    "credit": {
+      "sourceUrl": "https://www.pexels.com/photo/a-kitten-sitting-in-a-flower-pot-15958815/",
+      "license": "Pexels",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
   }
 }

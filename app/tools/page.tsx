@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TOOLS } from "@/lib/navigation";
 import { Card } from "@/components/ds/Card";
+import Image from "next/image";
+import { getImage } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Free Pet Tools & Calculators (NZ)",
@@ -35,7 +37,11 @@ export default function ToolsHubPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 18 }} className="hp-tools-grid">
             {TOOLS.map((t) => (
               <Link key={t.href} href={t.href} style={{ textDecoration: "none" }}>
-                <Card hoverLift padding="lg" style={{ height: "100%", display: "flex", flexDirection: "column", gap: 10 }}>
+                <Card hoverLift padding="none" style={{ height: "100%", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+                  <div style={{ position: "relative", height: 180, flex: "none", background: "var(--green-light)" }}>
+                    {t.image && getImage(t.image) && <Image src={getImage(t.image)!.src} alt="" fill sizes="(max-width: 640px) 100vw, 560px" style={{ objectFit: "cover" }} />}
+                  </div>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10, padding: "20px 22px 22px", flex: 1 }}>
                   <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 12, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--green-dark)" }}>
                     Free tool
                   </div>
@@ -46,6 +52,7 @@ export default function ToolsHubPage() {
                   <span style={{ marginTop: "auto", paddingTop: 8, display: "inline-flex", alignItems: "center", gap: 8, color: "var(--green-primary)", fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 15 }}>
                     Open the tool <span aria-hidden="true">→</span>
                   </span>
+                  </div>
                 </Card>
               </Link>
             ))}

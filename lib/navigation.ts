@@ -26,29 +26,34 @@ export const NAV: NavItem[] = [
 ];
 
 // Free tools. Single source of truth — the /tools hub, nav and footer all read from this.
-export type Tool = NavItem & { blurb: string };
+// `image` is an id in the lib/images.ts manifest (Pexels photo shown on the tool cards).
+export type Tool = NavItem & { blurb: string; image?: string };
 export const TOOLS: Tool[] = [
   {
     label: "Dog Registration Fee Calculator",
     href: "/tools/dog-registration-fees",
+    image: "tool-dog-registration-fees",
     blurb:
       "Pick your NZ council and see the dog rego fee payable today, your due date, and any discounts you can claim.",
   },
   {
     label: "Dog Microchipping Rules by Council",
     href: "/tools/dog-microchipping-by-council",
+    image: "tool-dog-microchipping-by-council",
     blurb:
       "Which dogs must be microchipped under NZ law, the deadline and fine, and whether your council chips dogs and for how much.",
   },
   {
     label: "Flea & Worm Treatment Prices (Nov 2026)",
     href: "/research/flea-and-worm-treatment-prices-nz-2026",
+    image: "best-cat-flea-treatment-nz-1",
     blurb:
       "What flea, tick and worm treatments cost per month at NZ retailers on 28 November 2026, plus dog wormers ranked by cost per dose.",
   },
   {
     label: "Plants Poisonous to Dogs & Cats",
     href: "/research/plants-poisonous-to-dogs-and-cats-nz",
+    image: "tool-plants-poisonous",
     blurb:
       "114 NZ garden plants, houseplants, fruit trees, weeds and natives checked: which are toxic to dogs or cats, the signs, and a source for each.",
   },

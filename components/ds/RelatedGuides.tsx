@@ -8,5 +8,5 @@ export function resolveRelated(slugs: string[] | undefined) {
   return slugs
     .map((slug) => docs.find((d) => d.slug === slug))
     .filter((d): d is NonNullable<typeof d> => Boolean(d))
-    .map((d) => ({ title: d.title, href: `/${d.territory}/${d.slug}`, description: d.description }));
+    .map((d) => ({ title: d.title, href: `/${d.territory}/${d.slug}`, description: d.description, image: d.image, territory: d.territory }));
 }

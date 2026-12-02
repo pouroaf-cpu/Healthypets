@@ -40,35 +40,8 @@ export function Figure({
     background: "var(--green-light)",
   };
 
-  const credit = img?.credit;
-  const creditNode =
-    credit && (credit.author || credit.license) ? (
-      <>
-        {" "}
-        <span style={{ color: "var(--ink-muted)" }}>
-          Photo:{" "}
-          {credit.sourceUrl ? (
-            <a href={credit.sourceUrl} target="_blank" rel="noopener nofollow" style={{ color: "var(--ink-muted)", textDecoration: "underline" }}>
-              {credit.author || "source"}
-            </a>
-          ) : (
-            credit.author || "source"
-          )}
-          {credit.license ? (
-            <>
-              {" / "}
-              {credit.licenseUrl ? (
-                <a href={credit.licenseUrl} target="_blank" rel="noopener nofollow" style={{ color: "var(--ink-muted)", textDecoration: "underline" }}>
-                  {credit.license}
-                </a>
-              ) : (
-                credit.license
-              )}
-            </>
-          ) : null}
-        </span>
-      </>
-    ) : null;
+  // Photos are Pexels (no attribution needed); the site credits Pexels once in the footer.
+  const creditNode = null;
 
   return (
     <figure style={{ margin: "28px 0", padding: 0 }}>

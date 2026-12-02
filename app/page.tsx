@@ -7,6 +7,7 @@ import { Card } from "@/components/ds/Card";
 import { TrustStrip } from "@/components/ds/TrustStrip";
 import { EmailCapture } from "@/components/ds/EmailCapture";
 import { HPIcon } from "@/components/ds/Icons";
+import { PhotoLinkCard } from "@/components/ds/PhotoLinkCard";
 import { TOOLS, SITE } from "@/lib/navigation";
 import { JsonLd, ORGANIZATION } from "@/components/Schema";
 
@@ -31,16 +32,16 @@ const TERRITORIES = [
 // Plain text links under the guide cards. Every article should be one click from the
 // homepage: Google found several of these only via the sitemap and never crawled them.
 const MORE_GUIDES = [
-  { title: "How to get rid of fleas in your house", href: "/flea-and-worming/how-to-get-rid-of-fleas-in-house-nz" },
-  { title: "How to get rid of fleas on cats", href: "/flea-and-worming/how-to-get-rid-of-fleas-on-cats" },
-  { title: "Cat flea & worm combo treatments", href: "/flea-and-worming/cat-flea-and-worm-treatment-nz" },
-  { title: "Dog & cat dental care", href: "/dental/dog-and-cat-dental-care-nz" },
-  { title: "Arthritis in dogs", href: "/joint-and-mobility/arthritis-in-dogs-treatment-nz" },
-  { title: "Dog ear infections", href: "/skin-and-coat/dog-ear-infections-cleaning-treatment-nz" },
-  { title: "Dog diarrhoea: causes & what to give", href: "/gut-health/dog-diarrhoea-causes-and-treatment-nz" },
-  { title: "Calming products for anxious dogs", href: "/calming/calming-products-for-anxious-dogs-nz" },
-  { title: "Calming sprays for cats", href: "/calming/calming-sprays-for-cats-nz" },
-  { title: "Can I give my dog human medicine?", href: "/guides/can-i-give-my-dog-human-medicine-nz" },
+  { title: "How to get rid of fleas in your house", href: "/flea-and-worming/how-to-get-rid-of-fleas-in-house-nz", image: "how-to-get-rid-of-fleas-in-house-nz-hero" },
+  { title: "How to get rid of fleas on cats", href: "/flea-and-worming/how-to-get-rid-of-fleas-on-cats", image: "how-to-get-rid-of-fleas-on-cats-hero" },
+  { title: "Cat flea & worm combo treatments", href: "/flea-and-worming/cat-flea-and-worm-treatment-nz", image: "cat-flea-and-worm-treatment-nz-hero" },
+  { title: "Dog & cat dental care", href: "/dental/dog-and-cat-dental-care-nz", image: "dog-and-cat-dental-care-nz-hero" },
+  { title: "Arthritis in dogs", href: "/joint-and-mobility/arthritis-in-dogs-treatment-nz", image: "arthritis-in-dogs-treatment-nz-1" },
+  { title: "Dog ear infections", href: "/skin-and-coat/dog-ear-infections-cleaning-treatment-nz", image: "dog-ear-infections-cleaning-treatment-nz-1" },
+  { title: "Dog diarrhoea: causes & what to give", href: "/gut-health/dog-diarrhoea-causes-and-treatment-nz", image: "dog-diarrhoea-causes-and-treatment-nz-hero" },
+  { title: "Calming products for anxious dogs", href: "/calming/calming-products-for-anxious-dogs-nz", image: "calming-products-for-anxious-dogs-nz-hero" },
+  { title: "Calming sprays for cats", href: "/calming/calming-sprays-for-cats-nz", image: "calming-sprays-for-cats-nz-hero" },
+  { title: "Can I give my dog human medicine?", href: "/guides/can-i-give-my-dog-human-medicine-nz", image: "can-i-give-my-dog-human-medicine-nz-hero" },
 ];
 
 // `image` is an id in the lib/images.ts manifest — the same licensed photo the article itself
@@ -188,13 +189,11 @@ export default function Home() {
           </div>
           <nav aria-label="More guides" style={{ marginTop: 28 }}>
             <h3 style={{ margin: "0 0 12px", fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 17, color: "var(--ink)" }}>More quick guides</h3>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: "10px 12px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gap: 14 }} className="hp-more-grid">
               {MORE_GUIDES.map((g) => (
-                <li key={g.href}>
-                  <Link href={g.href} style={{ display: "inline-flex", alignItems: "center", minHeight: 44, padding: "0 16px", borderRadius: "var(--radius-pill)", background: "var(--white)", border: "1px solid var(--border)", color: "var(--green-dark)", fontSize: 14.5, fontWeight: 600, textDecoration: "none" }}>{g.title}</Link>
-                </li>
+                <PhotoLinkCard key={g.href} href={g.href} title={g.title} imageId={g.image} aspect="4 / 5" sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 220px" />
               ))}
-            </ul>
+            </div>
             <p style={{ margin: "16px 0 0", fontSize: 14, color: "var(--ink-muted)" }}>
               How we pick products and check facts: <Link href="/editorial-policy" style={{ color: "var(--green-dark)", textDecoration: "underline" }}>our editorial policy</Link>.
             </p>
@@ -212,13 +211,15 @@ export default function Home() {
         </div>
         {/* One tool today. A 2-up grid left half the row empty (looked like a missing card) and
             a full-width single card was a 1120px box holding one line of text. Cap it at a
-            card-sized column instead; the 2-up grid re-forms as soon as a second tool lands. */}
+            card-sized column. With 2+ tools it is a 2-up grid of photo cards. */}
         <div style={{ display: "grid", gridTemplateColumns: TOOLS.length > 1 ? "repeat(2, 1fr)" : "minmax(0, 560px)", gap: 18 }} className="hp-tools-grid">
           {TOOLS.map((t) => (
             <Link key={t.href} href={t.href} style={{ textDecoration: "none" }}>
-              <Card hoverLift padding="lg" style={{ height: "100%", display: "flex", alignItems: "flex-start", gap: 16 }}>
-                <span style={{ width: 58, height: 58, borderRadius: "var(--radius-md)", flex: "none", background: "var(--green-light)", display: "grid", placeItems: "center", fontSize: 30 }}>🧮</span>
-                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <Card hoverLift padding="none" style={{ height: "100%", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+                <div style={{ position: "relative", height: 180, flex: "none" }} className="hp-terr-photo">
+                  {t.image && <GuidePhoto id={t.image} sizes="(max-width: 900px) 100vw, 560px" />}
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6, padding: "18px 20px 20px" }}>
                   <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 11.5, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--green-dark)" }}>Free tool</div>
                   <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 17, color: "var(--ink)", lineHeight: 1.3 }}>{t.label}</div>
                   <div style={{ fontSize: 13.5, color: "var(--ink-muted)", lineHeight: 1.6 }}>{t.blurb}</div>
@@ -271,9 +272,11 @@ export default function Home() {
           /* The lead guide and the three-up column stack rather than squeeze side by side. */
           .hp-guide-grid { grid-template-columns: 1fr !important; }
           .hp-why { grid-template-columns: 1fr !important; }
+          .hp-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
         }
         @media (max-width: 560px) {
           .hp-tools-grid { grid-template-columns: 1fr !important; }
+          .hp-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           /* Topics: swipeable horizontal carousel on phones (a peek of the next card signals
              "swipe") instead of a tall vertical stack. Desktop/tablet keep the grid.
              Guides are NOT a carousel — the lead card is the section's anchor and needs to be

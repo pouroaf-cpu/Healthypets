@@ -86,3 +86,8 @@ body {
 .hp-toc { margin: 0 0 28px; padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--section); }
 .hp-toc ol { margin: 8px 0 0; padding-left: 1.2rem; display: grid; gap: 6px; }
 .hp-toc a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; font-size: 15.5px; line-height: 1.4; }
+
+/* Photo link cards (related guides, homepage guide grid) */
+.hp-photo-card-img { transition: transform 300ms ease; }
+.hp-photo-card:hover .hp-photo-card-img { transform: scale(1.03); }
+@media (max-width: 720px) { .hp-related { grid-template-columns: 1fr !important; } }

@@ -56,7 +56,7 @@ export function Footer({ logoSrc = "/logo-mark.svg", style = {} }) {
 
         <div style={{ marginTop: "40px", paddingTop: "22px", borderTop: "1px solid rgba(255,255,255,0.14)", display: "flex", flexWrap: "wrap", gap: "10px 20px", alignItems: "center", justifyContent: "space-between" }}>
           <p style={{ margin: 0, fontSize: "13px", color: "rgba(255,255,255,0.6)" }}>
-            © 2026 Healthy Pets · Made in Aotearoa New Zealand 🇳🇿 · Prices in NZ$
+            © 2026 Healthy Pets · Made in Aotearoa New Zealand 🇳🇿 · Prices in NZ$ · Photos: Pexels
           </p>
           <div style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
             {LEGAL.map(([l, href]) => (
