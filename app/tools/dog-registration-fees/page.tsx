@@ -170,6 +170,8 @@ export default function DogRegFeesPage() {
                 { t: "Best flea & tick treatments for dogs (NZ)", href: "/flea-and-worming/best-dog-flea-treatment-nz" },
                 { t: "Dog worming: what, when & how (NZ)", href: "/flea-and-worming/dog-flea-and-worm-treatment-nz" },
                 { t: "Best dog food in NZ, compared", href: "/food/best-dog-food-nz" },
+                { t: "How to choose a dog collar (and where the rego tag goes)", href: "/guides/how-to-choose-a-dog-or-cat-collar-nz" },
+                { t: "Biodegradable dog poo bags in NZ", href: "/guides/biodegradable-dog-poop-bags-nz" },
                 { t: "All our dog health guides", href: "/dogs" },
               ].map((r) => (
                 <Link key={r.href} href={r.href} style={{

@@ -5,7 +5,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/ds/Button";
 import { Card } from "@/components/ds/Card";
 import { TrustStrip } from "@/components/ds/TrustStrip";
-import { EmailCapture } from "@/components/ds/EmailCapture";
+import { CTAButton } from "@/components/ds/CTAButton";
+import { getProductImage } from "@/lib/product-images";
 import { HPIcon } from "@/components/ds/Icons";
 import { PhotoLinkCard } from "@/components/ds/PhotoLinkCard";
 import { TOOLS, SITE } from "@/lib/navigation";
@@ -54,6 +55,29 @@ const GUIDES = [
   { kicker: "Skin & Coat", title: "Dog Allergies: Treatment & Relief (NZ)", read: "9 min", image: "dog-allergies-treatment-relief-nz-hero", href: "/skin-and-coat/dog-allergies-treatment-relief-nz" },
 ];
 
+// Food band: the newest food guides (Kooky Kibble launch, price per kg). Food is where the
+// affiliate links are, so it gets the homepage's one big call to action.
+const FOOD_GUIDES = [
+  { title: "Dog food price per kg in NZ", href: "/food/dog-food-price-per-kg-nz", image: "dog-food-price-per-kg-nz-hero" },
+  { title: "Kooky Kibble NZ: prices & who it suits", href: "/food/kooky-kibble-nz", image: "kooky-kibble-nz-hero" },
+  { title: "Kooky Kibble vs Black Hawk", href: "/food/kooky-kibble-vs-black-hawk", image: "kooky-kibble-vs-black-hawk-hero" },
+  { title: "Kooky Kibble bundles compared", href: "/food/kooky-kibble-bundles-compared", image: "kooky-kibble-bundles-compared-hero" },
+];
+
+// Product shelf: Kooky Kibble only, because it is the one affiliate program that is live. Each
+// card goes straight to that product through /go/<linkKey>. No prices here on purpose: they
+// live at the retailer (see lib/affiliate-links.ts). Skips any key without a photo.
+const SHELF = [
+  { key: "kooky-dog-grain-free", pet: "Dog food", name: "Grain-free dog food", alt: "Kooky Kibble grain-free adult dog food" },
+  { key: "kooky-dog-with-grains", pet: "Dog food", name: "Dog food with grains", alt: "Kooky Kibble adult dog food with grains" },
+  { key: "kooky-cat-grain-free", pet: "Cat food", name: "Grain-free cat food", alt: "Kooky Kibble grain-free cat food" },
+  { key: "kooky-cat-with-grains", pet: "Cat food", name: "Cat food with grains", alt: "Kooky Kibble cat food with grains" },
+  { key: "kooky-dog-trial", pet: "Try it first", name: "Dog food trial bag", alt: "Kooky Kibble dog food trial bag" },
+  { key: "kooky-cat-trial", pet: "Try it first", name: "Cat food trial bag", alt: "Kooky Kibble cat food trial bag" },
+  { key: "kooky-litter", pet: "Cat litter", name: "Tofu cat litter", alt: "Kooky Litter tofu cat litter" },
+  { key: "kooky-poop-bags", pet: "Walks", name: "Krap Katcher poop bags", alt: "Kooky Krap Katcher poop bags" },
+];
+
 const FALLBACK_TONE = "linear-gradient(135deg, #F2E6D1 0%, #E3CDA9 100%)";
 
 // A guide's real hero photo, filling its container. Falls back to the warm gradient if the id
@@ -73,9 +97,17 @@ function GuidePhoto({ id, sizes, priority = false, position }: { id: string; siz
   );
 }
 
-function Section({ children, tint, style = {} }: { children: ReactNode; tint?: boolean; style?: CSSProperties }) {
+// Section grounds: soft colour washes plus a faint dot texture, so the page isn't flat cream.
+const GROUNDS = {
+  plain: "var(--white)",
+  dots: "radial-gradient(rgba(156,106,65,0.10) 1.2px, transparent 1.4px) 0 0 / 22px 22px, radial-gradient(ellipse 70% 60% at 100% 0%, rgba(46,158,107,0.10), transparent 70%), linear-gradient(180deg, #FCF8F0 0%, #F8F0E3 100%)",
+  warm: "radial-gradient(ellipse 60% 70% at 0% 0%, rgba(46,158,107,0.16), transparent 65%), radial-gradient(ellipse 55% 60% at 100% 100%, rgba(206,61,44,0.10), transparent 65%), linear-gradient(165deg, #F4E8D5 0%, #EEDFC7 100%)",
+  mint: "radial-gradient(rgba(46,158,107,0.12) 1.2px, transparent 1.4px) 0 0 / 24px 24px, linear-gradient(180deg, #FCF8F0 0%, #EAF4EC 100%)",
+} as const;
+
+function Section({ children, ground = "plain", style = {} }: { children: ReactNode; ground?: keyof typeof GROUNDS; style?: CSSProperties }) {
   return (
-    <section style={{ position: "relative", background: tint ? "var(--section)" : "var(--white)", overflow: "hidden", ...style }}>
+    <section style={{ position: "relative", background: GROUNDS[ground], overflow: "hidden", ...style }}>
       <div style={{ position: "relative", maxWidth: "var(--container)", margin: "0 auto", padding: "clamp(48px, 7vw, 88px) 20px" }}>{children}</div>
     </section>
   );
@@ -91,7 +123,7 @@ export default function Home() {
         }}
       />
       {/* HERO — the pitch beside two real photographs (a cat and a dog), straight, no stickers */}
-      <section style={{ background: "var(--green-light)" }}>
+      <section style={{ background: "radial-gradient(ellipse 55% 75% at 88% 30%, rgba(46,158,107,0.28), transparent 70%), radial-gradient(ellipse 45% 60% at 0% 100%, rgba(206,61,44,0.12), transparent 70%), radial-gradient(rgba(110,74,43,0.10) 1.2px, transparent 1.4px) 0 0 / 22px 22px, linear-gradient(160deg, #F3E6D0 0%, #EFE2CE 55%, #E4F0E6 100%)" }}>
         <div style={{ maxWidth: "var(--container)", margin: "0 auto", padding: "clamp(40px, 6vw, 80px) 20px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "clamp(28px, 4vw, 56px)", alignItems: "center" }} className="hp-hero">
           <div>
             <h1 style={{ margin: 0, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2.1rem, 1.3rem + 3.2vw, 3.5rem)", lineHeight: 1.06, letterSpacing: "-0.02em", color: "var(--ink)", textWrap: "balance" }}>
@@ -101,7 +133,7 @@ export default function Home() {
               We read the labels, check what things actually cost at NZ retailers, and tell you the best pick, so you can sort flea, worming, joints and food without the guesswork.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-              <Button variant="primary" size="lg" as="a" href={PILLAR} iconRight={<HPIcon name="arrowRight" size={18} />}>Start with fleas</Button>
+              <Button variant="primary" size="lg" as="a" href="/food/dog-food-price-per-kg-nz" iconRight={<HPIcon name="arrowRight" size={18} />}>Compare dog food prices</Button>
               <Button variant="secondary" size="lg" as="a" href="/guides">Browse all guides</Button>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 26, color: "var(--ink-soft)", fontSize: 14, flexWrap: "wrap" }}>
@@ -111,25 +143,54 @@ export default function Home() {
           </div>
 
           <div aria-hidden="true" style={{ display: "grid", gridTemplateColumns: "1.25fr 1fr", gap: 14, height: "clamp(300px, 36vw, 480px)" }} className="hp-hero-photos">
-            <div style={{ position: "relative", borderRadius: "var(--radius-xl)", overflow: "hidden", boxShadow: "var(--shadow-md)" }}>
+            <div className="hp-glow hp-pop" style={{ position: "relative", borderRadius: "var(--radius-xl)", overflow: "hidden" }}>
               <GuidePhoto id="natural-flea-treatment-for-cats-nz-hero" sizes="(max-width: 900px) 55vw, 340px" position="40% 50%" priority />
             </div>
-            <div style={{ position: "relative", borderRadius: "var(--radius-xl)", overflow: "hidden", boxShadow: "var(--shadow-md)", marginTop: "clamp(28px, 4vw, 56px)" }}>
+            <div className="hp-glow hp-pop" style={{ position: "relative", borderRadius: "var(--radius-xl)", overflow: "hidden", marginTop: "clamp(28px, 4vw, 56px)" }}>
               <GuidePhoto id="dog-ear-infections-cleaning-treatment-nz-hero" sizes="(max-width: 900px) 45vw, 270px" position="47% 62%" priority />
             </div>
           </div>
         </div>
       </section>
 
+      {/* PRODUCT SHELF */}
+      <Section ground="mint">
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 20, marginBottom: 28, flexWrap: "wrap" }}>
+          <h2 style={{ margin: 0, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem)", color: "var(--ink)", letterSpacing: "-0.02em" }}>Food and everyday gear from Kooky Kibble</h2>
+          <Button variant="ghost" as="a" href="/food/kooky-kibble-nz" iconRight={<HPIcon name="arrowRight" size={17} />}>Read our Kooky guide</Button>
+        </div>
+        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 20 }} className="hp-shelf">
+          {SHELF.map((item) => {
+            const img = getProductImage(item.key);
+            if (!img) return null;
+            return (
+              <li key={item.key} className="hp-shelf-card hp-glow" style={{ position: "relative", display: "flex", flexDirection: "column", background: "#fff", borderRadius: "var(--radius-lg)", overflow: "hidden" }}>
+                <div style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden" }}>
+                  <Image src={img.src} alt={item.alt} fill sizes="(max-width: 900px) 50vw, 270px" className="hp-shelf-img" style={{ objectFit: "cover" }} />
+                </div>
+                <div style={{ padding: "14px 14px 16px", display: "flex", flexDirection: "column", gap: 4, flex: 1 }}>
+                  <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 11.5, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--leaf-deep)" }}>{item.pet}</div>
+                  <div style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 16.5, lineHeight: 1.25, color: "var(--ink)", marginBottom: 10 }}>{item.name}</div>
+                  <div style={{ marginTop: "auto" }}>
+                    <CTAButton retailer="Kooky" linkKey={item.key} size="sm" fullWidth style={{ padding: "10px 12px" }} position="homepage_shelf" className="hp-shelf-cta" aria-label={`Check price at Kooky: ${item.name}`} />
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p style={{ margin: "22px 0 0", fontSize: 13.5, color: "var(--ink-muted)" }}>You buy from Kooky Kibble, not us. These are affiliate links: we may earn a commission if you buy, at no extra cost to you.</p>
+      </Section>
+
       {/* TERRITORIES */}
-      <Section>
+      <Section ground="dots">
         <div style={{ textAlign: "center", maxWidth: 620, margin: "0 auto 40px" }}>
           <h2 style={{ margin: 0, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem)", color: "var(--ink)", letterSpacing: "-0.02em" }}>What does your pet need help with?</h2>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }} className="hp-terr-grid">
           {TERRITORIES.map((t) => (
             <Link key={t.href} href={t.href} style={{ textDecoration: "none" }}>
-              <Card hoverLift padding="none" style={{ height: "100%", overflow: "hidden", display: "flex", flexDirection: "column" }}>
+              <Card hoverLift padding="none" className="hp-glow hp-pop" style={{ height: "100%", overflow: "hidden", display: "flex", flexDirection: "column" }}>
                 <div style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden" }} className="hp-terr-photo">
                   <GuidePhoto id={t.image} sizes="(max-width: 560px) 82vw, (max-width: 900px) 45vw, 270px" />
                 </div>
@@ -144,7 +205,7 @@ export default function Home() {
       </Section>
 
       {/* POPULAR GUIDES */}
-      <Section tint>
+      <Section ground="warm">
         <div style={{ position: "relative", zIndex: 1 }}>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 20, marginBottom: 32, flexWrap: "wrap" }}>
             <div>
@@ -157,7 +218,7 @@ export default function Home() {
               editor's front page, which is what the section actually is. */}
           <div style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr", gap: 18, alignItems: "stretch" }} className="hp-guide-grid">
             <Link href={GUIDES[0].href} style={{ textDecoration: "none" }}>
-              <Card hoverLift padding="none" style={{ height: "100%", minHeight: 380, position: "relative", overflow: "hidden", display: "flex" }}>
+              <Card hoverLift padding="none" className="hp-glow hp-pop" style={{ height: "100%", minHeight: 380, position: "relative", overflow: "hidden", display: "flex" }}>
                 <GuidePhoto id={GUIDES[0].image} sizes="(max-width: 900px) 100vw, 620px" priority />
                 {/* Scrim: the title sits on the photo, so it has to stay AA-legible whatever the
                     image is. Bottom-weighted so the animal's face stays visible. */}
@@ -173,7 +234,7 @@ export default function Home() {
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               {GUIDES.slice(1).map((g) => (
                 <Link key={g.title} href={g.href} style={{ textDecoration: "none", flex: 1 }}>
-                  <Card hoverLift padding="none" style={{ height: "100%", display: "flex", alignItems: "stretch", overflow: "hidden", gap: 0 }}>
+                  <Card hoverLift padding="none" className="hp-glow hp-pop" style={{ height: "100%", display: "flex", alignItems: "stretch", overflow: "hidden", gap: 0 }}>
                     <div style={{ position: "relative", flex: "none", width: "38%", minWidth: 116 }}>
                       <GuidePhoto id={g.image} sizes="180px" />
                     </div>
@@ -202,7 +263,7 @@ export default function Home() {
       </Section>
 
       {/* FREE TOOLS */}
-      <Section>
+      <Section ground="mint">
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 20, marginBottom: 32, flexWrap: "wrap" }}>
           <div>
             <h2 style={{ margin: 0, fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem)", color: "var(--ink)", letterSpacing: "-0.02em" }}>Handy tools for Kiwi pet owners</h2>
@@ -215,7 +276,7 @@ export default function Home() {
         <div style={{ display: "grid", gridTemplateColumns: TOOLS.length > 1 ? "repeat(2, 1fr)" : "minmax(0, 560px)", gap: 18 }} className="hp-tools-grid">
           {TOOLS.map((t) => (
             <Link key={t.href} href={t.href} style={{ textDecoration: "none" }}>
-              <Card hoverLift padding="none" style={{ height: "100%", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+              <Card hoverLift padding="none" className="hp-glow hp-pop" style={{ height: "100%", display: "flex", flexDirection: "column", overflow: "hidden" }}>
                 <div style={{ position: "relative", height: 180, flex: "none" }} className="hp-terr-photo">
                   {t.image && <GuidePhoto id={t.image} sizes="(max-width: 900px) 100vw, 560px" />}
                 </div>
@@ -236,15 +297,35 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* EMAIL — full-width brand-green segment (lighter --leaf) with the deep --leaf-deep band floating on it */}
-      <Section style={{ background: "var(--leaf)" }}>
-        <EmailCapture source="homepage" tone="green" />
-      </Section>
+      {/* PET FOOD — the homepage's main food band. Deep green, copy beside the four newest
+          food guides as photo cards. */}
+      <section style={{ position: "relative", overflow: "hidden", background: "radial-gradient(ellipse 50% 70% at 90% 10%, rgba(126,214,166,0.35), transparent 70%), radial-gradient(ellipse 50% 60% at 0% 100%, rgba(244,217,176,0.20), transparent 70%), radial-gradient(rgba(255,255,255,0.07) 1.2px, transparent 1.4px) 0 0 / 22px 22px, linear-gradient(150deg, #176844 0%, #1F7D53 50%, #2E9E6B 100%)", color: "#fff" }}>
+        <div style={{ position: "relative", maxWidth: "var(--container)", margin: "0 auto", padding: "clamp(52px, 7vw, 92px) 20px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: "clamp(28px, 4vw, 56px)", alignItems: "center" }} className="hp-food">
+            <div>
+              <div style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: 12.5, letterSpacing: ".08em", textTransform: "uppercase", color: "#F4D9B0", marginBottom: 12 }}>Pet food</div>
+              <h2 style={{ margin: "0 0 14px", fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem)", lineHeight: 1.1, letterSpacing: "-0.02em", color: "#fff", textWrap: "balance" }}>Compare NZ dog food by price per kg</h2>
+              <p style={{ margin: "0 0 24px", fontSize: 16.5, lineHeight: 1.65, color: "rgba(255,255,255,0.88)", maxWidth: 520 }}>
+                We checked what popular dry dog foods cost per kg in NZ on 30 November 2026. Of the brands we compared, Kooky Kibble came in cheapest at $4.37/kg; Black Hawk, Royal Canin and Pro Plan ran $7.96 to $10.69/kg in their biggest bags.
+              </p>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+                <CTAButton retailer="Kooky Kibble" linkKey="kooky-home" size="md" position="homepage_food" />
+                <Button variant="secondary" size="md" as="a" href="/food/dog-food-price-per-kg-nz" iconRight={<HPIcon name="arrowRight" size={17} />} style={{ border: "1.5px solid #fff" }}>See the price table</Button>
+              </div>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 16 }} className="hp-food-grid">
+              {FOOD_GUIDES.map((g) => (
+                <PhotoLinkCard key={g.href} href={g.href} title={g.title} imageId={g.image} kicker="Food" aspect="4 / 3" sizes="(max-width: 900px) 50vw, 280px" />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* WHY HEALTHY PETS */}
-      <Section>
+      <Section ground="dots">
         <div style={{ display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: 48, alignItems: "center" }} className="hp-why">
-          <div style={{ position: "relative", aspectRatio: "5 / 4", borderRadius: "var(--radius-xl)", overflow: "hidden", boxShadow: "var(--shadow-md)" }}>
+          <div className="hp-glow hp-pop" style={{ position: "relative", aspectRatio: "5 / 4", borderRadius: "var(--radius-xl)", overflow: "hidden" }}>
             <GuidePhoto id="dog-flea-and-worm-treatment-nz-hero" sizes="(max-width: 900px) 100vw, 500px" />
           </div>
           <div>
@@ -265,7 +346,47 @@ export default function Home() {
       </Section>
 
       <style>{`
+        /* Photo frames: a white inner ring, a green (--leaf) outer ring and a soft green glow.
+           !important because Card's hover handler writes box-shadow inline. */
+        .hp-glow {
+          border-color: transparent !important;
+          box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(46,158,107,0.55), 0 18px 38px -16px rgba(23,104,68,0.55) !important;
+          transition: transform 180ms ease, box-shadow 180ms ease !important;
+        }
+        a:hover > .hp-glow, .hp-glow:hover {
+          box-shadow: 0 0 0 3px #fff, 0 0 0 5px #2E9E6B, 0 26px 48px -14px rgba(46,158,107,0.6) !important;
+        }
+        .hp-pop img { filter: saturate(1.14) contrast(1.05); transition: transform 300ms ease; }
+        a:hover .hp-pop img { transform: scale(1.03); }
+        .hp-more-grid .hp-photo-card {
+          box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(46,158,107,0.55), 0 18px 38px -16px rgba(23,104,68,0.55) !important;
+          transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+        .hp-more-grid .hp-photo-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 0 0 3px #fff, 0 0 0 5px #2E9E6B, 0 26px 48px -14px rgba(46,158,107,0.6) !important;
+        }
+        .hp-food-grid .hp-photo-card {
+          box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 22px 44px -18px rgba(0,0,0,0.55) !important;
+          transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+        .hp-food-grid .hp-photo-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 0 0 3px #fff, 0 0 0 7px rgba(244,217,176,0.55), 0 28px 50px -16px rgba(0,0,0,0.6) !important;
+        }
+        .hp-more-grid .hp-photo-card-img, .hp-food-grid .hp-photo-card-img { filter: saturate(1.14) contrast(1.05); }
+        .hp-shelf-card { transition: transform 180ms ease, box-shadow 180ms ease !important; }
+        .hp-shelf-card:hover { transform: translateY(-3px); }
+        .hp-shelf-img { transition: transform 300ms ease; }
+        .hp-shelf-card:hover .hp-shelf-img { transform: scale(1.03); }
+        /* The button's link covers the whole card. transform:none keeps it from shrinking its
+           own hit area on press. */
+        .hp-shelf-cta { transform: none !important; }
+        @media (max-width: 560px) { .hp-shelf { gap: 14px !important; } .hp-shelf-cta > span[aria-hidden] { display: none; } }
+        .hp-shelf-cta::after { content: ""; position: absolute; inset: 0; }
         @media (max-width: 900px) {
+          .hp-food { grid-template-columns: 1fr !important; }
+          .hp-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
           .hp-hero { grid-template-columns: 1fr !important; }
           .hp-hero-photos { height: 300px !important; }
           .hp-terr-grid { grid-template-columns: 1fr 1fr !important; }
