@@ -179,7 +179,7 @@ export default function Home() {
             );
           })}
         </ul>
-        <p style={{ margin: "22px 0 0", fontSize: 13.5, color: "var(--ink-muted)" }}>You buy from Kooky Kibble, not us. These are affiliate links: we may earn a commission if you buy, at no extra cost to you.</p>
+        <p style={{ margin: "22px 0 0", fontSize: 13.5, color: "var(--ink-muted)" }}>You buy from Kooky Kibble, not us.</p>
       </Section>
 
       {/* TERRITORIES */}
