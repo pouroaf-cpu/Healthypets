@@ -57,6 +57,7 @@ export function CTAButton({
       rel="sponsored nofollow noopener"
       style={base}
       onClick={handleClick}
+      onAuxClick={(e) => { if (e.button === 1) handleClick(); }}
       onMouseEnter={(e) => (e.currentTarget.style.background = "var(--coral-cta-hover)")}
       onMouseLeave={(e) => (e.currentTarget.style.background = "var(--coral-cta)")}
       onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.97)")}

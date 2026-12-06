@@ -1,4 +1,5 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
+import { AffiliateLink } from "@/components/ds/AffiliateLink";
 import remarkGfm from "remark-gfm";
 import { CTAButton } from "@/components/ds/CTAButton";
 import { ComparisonTable } from "@/components/ds/ComparisonTable";
@@ -29,10 +30,10 @@ const components = {
   ProductPhotos,
   // h2s get ids so the "On this page" list can link to them.
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h2 id={headingId(textOf(props.children))} {...props} />,
-  // Plain markdown links to /go/ are affiliate links: mark them sponsored, like CTAButton does.
+  // Plain markdown links to /go/ are affiliate links: sponsored, and tracked like CTAButton.
   a: ({ href, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) =>
     href?.startsWith("/go/") ? (
-      <a href={href} rel="sponsored nofollow noopener" target="_blank" {...props} />
+      <AffiliateLink href={href} {...props} />
     ) : (
       <a href={href} {...props} />
     ),
