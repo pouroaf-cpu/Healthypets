@@ -6,8 +6,8 @@ import { captureServerEvent, isBot, posthogDistinctId } from "@/lib/posthog-serv
 
 // Cloaked affiliate redirect: /go/<key> -> logs the click -> 302 to the real URL.
 // The affiliate COOKIE is set by the retailer/network on arrival; we only forward + log.
-// Every redirect is sent to PostHog as `affiliate_redirect` (server-side, so it counts clicks
-// the browser's `affiliate_click` misses). Logging runs after the redirect is sent.
+// Redirects from real visitors are sent to PostHog as `affiliate_redirect` (server-side, so it
+// counts clicks the browser's `affiliate_click` misses). Logging runs after the redirect is sent.
 export async function GET(req: NextRequest, ctx: { params: Promise<{ link: string }> }) {
   const { link } = await ctx.params;
   const target = resolveLink(link);
@@ -20,8 +20,17 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ link: strin
   const userAgent = req.headers.get("user-agent");
   const cookie = req.headers.get("cookie");
 
+  // Bots that ignore robots.txt hit /go/ links directly, with no referer and no PostHog cookie.
+  // Only count a redirect when it came from one of our pages or from a visitor PostHog knows.
+  let fromOurSite = false;
+  try {
+    fromOurSite = !!referer && new URL(referer).hostname.endsWith("healthypets.co.nz");
+  } catch {}
+  const phKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  const knownVisitor = !!(phKey && posthogDistinctId(cookie, phKey));
+
   after(async () => {
-    if (!isBot(userAgent)) {
+    if (!isBot(userAgent) && (fromOurSite || knownVisitor)) {
       try {
         const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
         let pagePath: string | null = null;
