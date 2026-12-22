@@ -36,9 +36,16 @@ function Packshot({ linkKey, size = 56 }) {
 export function ComparisonTable({ rows = [], style = {} }) {
   // Top of the affiliate funnel: a reader has seen the comparison table on this page.
   useEffect(() => {
+    // retailer/product = the table's top pick (else its first row); the lists cover every row.
+    const lead = rows.find((r) => r.topPick) || rows[0] || {};
     track("comparison_table_viewed", {
       product_count: rows.length,
       products: rows.map((r) => r.linkKey).filter(Boolean),
+      product: lead.product ?? null,
+      retailer: lead.retailer ?? null,
+      link_key: lead.linkKey ?? null,
+      product_names: rows.map((r) => r.product).filter(Boolean),
+      retailers: [...new Set(rows.map((r) => r.retailer).filter(Boolean))],
       page_path: pagePath(),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
