@@ -15,7 +15,7 @@ const CAVEATS: { t: string; d: string }[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Dog Registration Fee Calculator (NZ) — by Council",
+  title: "How Much to Register a Dog in NZ (Council Fee Calculator)",
   description:
     "Work out your NZ dog registration fee. Pick your council, tell us about your dog (desexed, working, assist) and see the fee payable today, the due date, and any extra council charges.",
   alternates: { canonical: "/tools/dog-registration-fees" },
@@ -63,7 +63,7 @@ export default function DogRegFeesPage() {
             NZ Dog Registration Fee Calculator
           </h1>
           <p style={{ margin: "14px 0 0", maxWidth: 620, fontSize: 17, lineHeight: 1.6, color: "var(--ink-soft)" }}>
-            Dog registration fees are set by each council, so they vary a lot around New Zealand —
+            How much to register a dog depends on your council: fees are set by each one, so they vary a lot around New Zealand —
             and desexed, working and assist dogs are charged differently. Pick your council and dog
             below to see the fee payable today, your due date, and any extras.
           </p>

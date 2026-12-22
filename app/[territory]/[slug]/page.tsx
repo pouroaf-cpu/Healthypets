@@ -24,9 +24,9 @@ export async function generateMetadata({
   if (!doc) return { title: slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) };
   return {
     title: doc.title,
-    description: doc.description,
+    description: doc.metaDescription ?? doc.description,
     alternates: { canonical: `/${territory}/${slug}` },
-    openGraph: { title: doc.title, description: doc.description, type: "article" },
+    openGraph: { title: doc.title, description: doc.metaDescription ?? doc.description, type: "article" },
   };
 }
 

@@ -24,6 +24,7 @@ export type DocType = "pillar" | "spoke";
 export type DocFrontmatter = {
   title: string;
   description: string;
+  metaDescription?: string; // short (<160) search snippet; falls back to description
   territory: string; // matches a slug in lib/navigation TERRITORIES (e.g. "flea-and-worming")
   type: DocType;
   primaryKeyword?: string;

@@ -86,7 +86,8 @@ export async function generateMetadata({ params }: { params: Promise<{ territory
   const name = label(territory);
   const intro = HUB_INTRO[territory]?.intro;
   return {
-    title: `${name} (NZ)`,
+    // The supplements hub targets "supplements for pets" so it stops competing with best-dog-supplements-nz.
+    title: territory === "supplements" ? "Supplements for Pets (NZ)" : `${name} (NZ)`,
     description: intro ? intro.split(". ")[0].replace(/\.$/, "") + "." : `Honest NZ guides and product comparisons for ${name.toLowerCase()}.`,
     alternates: { canonical: `/${territory}` },
   };
