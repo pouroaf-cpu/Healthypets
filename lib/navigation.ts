@@ -91,7 +91,7 @@ export const FOOTER = {
 // heading and by the BreadcrumbList JSON-LD on hubs and articles.
 const HUB_LABELS: Record<string, string> = {
   guides: "All Guides",
-  cats: "Cat Health",
+  cats: "Cat Health Advice",
   dogs: "Dog Health",
 };
 export function hubLabel(territory: string): string {

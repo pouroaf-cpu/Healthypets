@@ -22,46 +22,57 @@ export function generateStaticParams() {
 
 // One short, hub-specific intro each, plus the guide to start with. Hubs were a bare card grid
 // with the same sentence on every one, so Google had nothing on them worth indexing.
-const HUB_INTRO: Record<string, { intro: string; start?: { title: string; href: string } }> = {
+// "Popular" links: varied, keyword-led wording for the main guides (audit 2026-12-02, finding 17),
+// so contextual links don't all repeat the card title.
+type HubLink = { text: string; href: string };
+const HUB_INTRO: Record<string, { intro: string; start?: { title: string; href: string }; popular?: HubLink[] }> = {
   "flea-and-worming": {
     intro:
       "Fleas breed all year in the upper North Island and in any heated home, and fleas also pass on tapeworm. These guides compare the flea, worm and combo products sold here, explain which worms each one actually covers, and show how to clear an infestation from the pet and the house.",
     start: { title: "Best flea treatments for cats", href: "/flea-and-worming/best-cat-flea-treatment-nz" },
+    popular: [{ text: "dog flea treatment NZ", href: "/flea-and-worming/best-dog-flea-treatment-nz" }, { text: "worming tablets for cats", href: "/flea-and-worming/cat-worming-tablets-nz" }, { text: "worming tablets for dogs", href: "/flea-and-worming/best-worming-tablets-for-dogs-nz" }, { text: "puppy worming tablets", href: "/flea-and-worming/worming-tablets-for-puppies-nz" }],
   },
   "joint-and-mobility": {
     intro:
       "Stiff mornings, slow stairs and a dog that won't jump in the car any more are often the first signs of arthritis. Start with what actually helps (weight, exercise and vet pain relief), then decide whether a joint supplement is worth adding and when to start one.",
     start: { title: "Arthritis in dogs: treatment & management", href: "/joint-and-mobility/arthritis-in-dogs-treatment-nz" },
+    popular: [{ text: "best joint supplement for dogs NZ", href: "/joint-and-mobility/best-joint-supplements-for-dogs-nz" }, { text: "dog mobility supplements", href: "/joint-and-mobility/best-joint-supplements-for-dogs-nz" }],
   },
   "gut-health": {
     intro:
       "Upset tummies are one of the most common reasons Kiwi owners ring the vet. Learn when diarrhoea can be managed at home and when it can't, then see whether a probiotic is worth buying for your dog or cat, and which NZ products are made for pets.",
     start: { title: "Dog diarrhoea: causes & what to give", href: "/gut-health/dog-diarrhoea-causes-and-treatment-nz" },
+    popular: [{ text: "probiotics for dogs NZ", href: "/gut-health/best-probiotics-for-dogs-nz" }, { text: "probiotics for cats", href: "/gut-health/probiotics-for-cats-nz" }],
   },
   "skin-and-coat": {
     intro:
       "Itching, red ears and hot spots usually come back to allergies, parasites or infection. These guides help you tell them apart, show what you can safely do at home, and compare the medicated shampoos and ear cleaners sold in NZ.",
     start: { title: "Dog allergies: treatment & relief", href: "/skin-and-coat/dog-allergies-treatment-relief-nz" },
+    popular: [{ text: "dog itchy skin remedies", href: "/skin-and-coat/dog-allergies-treatment-relief-nz" }, { text: "dog shampoo for itchy skin", href: "/skin-and-coat/best-medicated-dog-shampoo-nz" }],
   },
   dental: {
     intro:
       "Most dogs and cats have some dental disease by middle age, and it rarely shows until it hurts. Start with a realistic home routine (brushing, chews, treats), then see which dental chews and cat treats sold in NZ are worth the money.",
     start: { title: "Dog & cat dental care guide", href: "/dental/dog-and-cat-dental-care-nz" },
+    popular: [{ text: "dog dental chews", href: "/dental/best-dental-chews-for-dogs-nz" }, { text: "dental sticks for dogs", href: "/dental/best-dental-chews-for-dogs-nz" }, { text: "dental treats for cats", href: "/dental/best-dental-treats-for-cats-nz" }],
   },
   calming: {
     intro:
       "Guy Fawkes, New Year fireworks, thunderstorms, vet trips and moving house are the big stress points for NZ pets. Learn to read the signs, plan ahead for the dates you know are coming, and see what calming products can and can't do for dogs and cats.",
     start: { title: "Calming products for anxious dogs", href: "/calming/calming-products-for-anxious-dogs-nz" },
+    popular: [{ text: "dog anxiety medication NZ", href: "/calming/dog-anxiety-signs-and-help-nz" }, { text: "calming sprays for cats", href: "/calming/calming-sprays-for-cats-nz" }],
   },
   supplements: {
     intro:
       "Most healthy pets on a complete food don't need supplements. These guides cover the few that have decent evidence (such as fish-oil omega-3 for joints and skin), what older dogs may benefit from, and how to avoid paying for things your pet's food already supplies.",
     start: { title: "Best dog supplements in NZ", href: "/supplements/best-dog-supplements-nz" },
+    popular: [{ text: "dog supplements NZ", href: "/supplements/best-dog-supplements-nz" }, { text: "senior dog supplements", href: "/supplements/best-supplements-for-senior-dogs-nz" }, { text: "joint supplements for dogs NZ", href: "/joint-and-mobility/best-joint-supplements-for-dogs-nz" }],
   },
   food: {
     intro:
       "The best food is a complete and balanced one your pet does well on and you can keep affording. These guides compare the dog and cat food brands sold in NZ supermarkets, pet stores and vets, and explain what the labels actually mean.",
     start: { title: "Best dog food in NZ", href: "/food/best-dog-food-nz" },
+    popular: [{ text: "dog food NZ", href: "/food/best-dog-food-nz" }, { text: "best cat food NZ", href: "/food/best-cat-food-nz" }, { text: "dog food price per kg", href: "/food/dog-food-price-per-kg-nz" }],
   },
   guides: {
     intro:
@@ -71,11 +82,13 @@ const HUB_INTRO: Record<string, { intro: string; start?: { title: string; href: 
     intro:
       "Guides written for cats, who are not small dogs: several dog flea products and many essential oils are toxic to them. Flea and worm cover, dental treats, food, probiotics and calming help for Kiwi cats.",
     start: { title: "Best flea treatments for cats", href: "/flea-and-worming/best-cat-flea-treatment-nz" },
+    popular: [{ text: "cat worming tablets", href: "/flea-and-worming/cat-worming-tablets-nz" }, { text: "cat food NZ", href: "/food/best-cat-food-nz" }, { text: "cat flea and worm treatment", href: "/flea-and-worming/cat-flea-and-worm-treatment-nz" }, { text: "probiotics for cats", href: "/gut-health/probiotics-for-cats-nz" }],
   },
   dogs: {
     intro:
       "Guides for NZ dogs, from puppy worming to senior joints: flea and worm products, food, dental chews, ear and skin problems, anxiety, and which human medicines are dangerous.",
     start: { title: "Best flea treatments for dogs", href: "/flea-and-worming/best-dog-flea-treatment-nz" },
+    popular: [{ text: "flea treatment for dogs", href: "/flea-and-worming/best-dog-flea-treatment-nz" }, { text: "best dog food NZ", href: "/food/best-dog-food-nz" }, { text: "dog worming tablets", href: "/flea-and-worming/best-worming-tablets-for-dogs-nz" }, { text: "dog supplements NZ", href: "/supplements/best-dog-supplements-nz" }, { text: "best dog dental chews NZ", href: "/dental/best-dental-chews-for-dogs-nz" }, { text: "dog joint supplement NZ", href: "/joint-and-mobility/best-joint-supplements-for-dogs-nz" }, { text: "dog probiotics NZ", href: "/gut-health/best-probiotics-for-dogs-nz" }, { text: "how much to register a dog", href: "/tools/dog-registration-fees" }],
   },
 };
 
@@ -168,6 +181,17 @@ export default async function TerritoryPage({ params }: { params: Promise<{ terr
             <p style={{ margin: "16px 0 0", fontSize: 16, color: "var(--ink)" }}>
               <strong>Start here:</strong>{" "}
               <Link href={hub.start.href} style={{ color: "var(--green-dark)", fontWeight: 600, textDecoration: "underline" }}>{hub.start.title} →</Link>
+            </p>
+          )}
+          {hub.popular && (
+            <p style={{ margin: "10px 0 0", maxWidth: 720, fontSize: 15.5, lineHeight: 1.7, color: "var(--ink-soft)" }}>
+              <strong style={{ color: "var(--ink)" }}>Popular:</strong>{" "}
+              {hub.popular.map((l, i) => (
+                <span key={l.href + l.text}>
+                  {i > 0 && " · "}
+                  <Link href={l.href} style={{ color: "var(--green-dark)", textDecoration: "underline" }}>{l.text}</Link>
+                </span>
+              ))}
             </p>
           )}
         </div>
